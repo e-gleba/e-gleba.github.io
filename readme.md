@@ -15,7 +15,8 @@ Personal portfolio — multilingual, dark/light, performance-first.
 ## Stack
 
 - **Astro 7** — build-time static generation, localized routes (`/`, `/ru/`, `/zh/`), zero client JS framework, self-hosted fonts via the stable Fonts API
-- **Tailwind CSS v4** — `@tailwindcss/vite`, Raycast-inspired Redstone & Liquid Glass light/dark tokens, zero third-party runtime assets
+- **Tailwind CSS v4** — `@tailwindcss/vite`, Apple Liquid Glass (Ruby/Red) light & dark optical tokens, zero third-party runtime assets
+- **Guide** — see [AGENTS.md](./AGENTS.md) for design references, inspiration, and content invariants
 - **GitHub Actions** — weekly GitHub repo sync, static build, and GitHub Pages deploy
 
 ## Develop

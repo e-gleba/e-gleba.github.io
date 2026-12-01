@@ -46,30 +46,30 @@ const serviceIcons: Record<ServiceKey, string> = {
 
   <main class="no-print">
     <!-- Hero Dossier -->
-    <section id="hero" class="pt-10 pb-12 sm:pt-14 sm:pb-16 px-5 sm:px-8">
+    <section id="hero" class="pt-12 pb-12 sm:pt-16 sm:pb-16 px-5 sm:px-8">
       <div class="max-w-5xl mx-auto">
         <!-- Dossier Header Strip -->
         <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-7 border-b border-border-glass font-mono text-[11.5px] uppercase tracking-[0.14em] text-ink-muted">
           <span class="inline-flex items-center gap-2">
-            <span class="w-2 h-2 rounded-full bg-primary" aria-hidden="true"></span>
+            <span class="w-2 h-2 rounded-full bg-primary shadow-[0_0_10px_var(--gl-ruby)]" aria-hidden="true"></span>
             <span>{dossierMeta.id}</span>
           </span>
           <span>{dossierMeta.coords}</span>
         </div>
 
         <div class="flex flex-wrap items-center gap-2.5 mb-6">
-          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-[12.5px] font-mono font-medium bg-closed-bg text-closed border border-closed/20">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-[12.5px] font-mono font-medium bg-closed-bg text-closed border border-closed/20 backdrop-blur-md">
             <span class="w-1.5 h-1.5 rounded-full bg-closed shrink-0" aria-hidden="true"></span>
             {t.hero.closedBadge}
           </span>
-          <a href="#services" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-[12.5px] font-mono font-medium bg-open-bg text-open border border-open/20 hover:opacity-90 transition-opacity">
+          <a href="#services" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-[12.5px] font-mono font-medium bg-open-bg text-open border border-open/20 backdrop-blur-md hover:opacity-90 transition-opacity">
             <span class="w-1.5 h-1.5 rounded-full bg-open shrink-0" aria-hidden="true"></span>
             {t.hero.consultingBadge}
           </a>
         </div>
 
-        <h1 class="text-[clamp(2.75rem,6.5vw,4.6rem)] font-bold tracking-tight leading-[1.04] mb-3">
-          <span class="text-ink">Evgeniy </span><span class="rc-gradient-text">Gleba</span>
+        <h1 class="text-[clamp(2.85rem,6.8vw,4.75rem)] font-bold tracking-[-0.03em] leading-[1.03] mb-3.5">
+          <span class="text-ink">Evgeniy </span><span class="glass-text-ruby">Gleba</span>
         </h1>
         <p class="text-[clamp(1.05rem,2.1vw,1.3rem)] font-medium text-ink mb-5">
           {t.hero.role}
@@ -79,33 +79,33 @@ const serviceIcons: Record<ServiceKey, string> = {
         </p>
 
         <div class="flex flex-wrap items-center gap-3 mb-10">
-          <a href="#services" class="rc-btn-primary inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-[14px] font-medium">
+          <a href="#services" class="glass-ruby inline-flex items-center gap-2 px-6 py-3 text-[14px] font-semibold">
             <span>{t.hero.primaryCta}</span>
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6"/></svg>
           </a>
-          <a href="#contributions" class="rc-btn-glass inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-[14px] font-medium">
+          <a href="#contributions" class="glass-pill inline-flex items-center gap-2 px-6 py-3 text-[14px] font-medium">
             <span>{t.hero.secondaryCta}</span>
           </a>
-          <button type="button" data-print class="rc-btn-glass inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-[14px] font-medium">
+          <button type="button" data-print class="glass-pill inline-flex items-center gap-2 px-5 py-3 text-[14px] font-medium">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6z"/></svg>
             <span>{t.hero.printCta}</span>
           </button>
         </div>
 
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
-          <div class="rc-card px-5 py-4">
+          <div class="glass-card px-5 py-4">
             <div class="text-xl sm:text-2xl font-bold font-mono text-ink">3+</div>
             <div class="text-[12.5px] text-ink-muted mt-0.5">{t.metrics.years}</div>
           </div>
-          <div class="rc-card px-5 py-4">
+          <div class="glass-card px-5 py-4">
             <div class="text-xl sm:text-2xl font-bold font-mono text-ink">5</div>
             <div class="text-[12.5px] text-ink-muted mt-0.5">{t.metrics.platforms}</div>
           </div>
-          <div class="rc-card px-5 py-4">
-            <div class="text-xl sm:text-2xl font-bold font-mono rc-gradient-text">{t.metrics.rateValue}</div>
+          <div class="glass-card px-5 py-4">
+            <div class="text-xl sm:text-2xl font-bold font-mono glass-text-ruby">{t.metrics.rateValue}</div>
             <div class="text-[12.5px] text-ink-muted mt-0.5">{t.metrics.rateLabel}</div>
           </div>
-          <div class="rc-card px-5 py-4">
+          <div class="glass-card px-5 py-4">
             <div class="text-xl sm:text-2xl font-bold font-mono text-closed">{t.metrics.jobsValue}</div>
             <div class="text-[12.5px] text-ink-muted mt-0.5">{t.metrics.jobsLabel}</div>
           </div>
@@ -119,28 +119,28 @@ const serviceIcons: Record<ServiceKey, string> = {
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
           <div>
             <div class="font-mono text-[11.5px] uppercase tracking-[0.16em] text-primary mb-2">{t.sections.services}</div>
-            <h2 class="text-[clamp(1.7rem,3.2vw,2.2rem)] font-bold tracking-tight text-ink">{t.services.label}</h2>
+            <h2 class="text-[clamp(1.7rem,3.2vw,2.25rem)] font-bold tracking-[-0.02em] text-ink">{t.services.label}</h2>
             <p class="text-[15px] text-ink-muted mt-1.5">{t.services.subtitle}</p>
           </div>
-          <span class="inline-flex items-center self-start sm:self-auto px-3.5 py-1.5 rounded-lg text-[13px] font-mono font-semibold bg-tint text-tint-ink border border-border-glass shrink-0">
+          <span class="glass-chip font-mono font-semibold text-[13px] text-tint-ink shrink-0 self-start sm:self-auto">
             {t.services.ratePill}
           </span>
         </div>
 
         <div class="grid md:grid-cols-2 gap-4 mb-5">
           {serviceKeys.map((key) => (
-            <article class="rc-card rc-card-interactive p-6 flex flex-col">
+            <article class="glass-card glass-card-interactive p-6 flex flex-col">
               <div class="flex items-center justify-between gap-3 mb-4">
-                <div class="w-10 h-10 rounded-xl bg-tint text-primary border border-border-glass inline-flex items-center justify-center" aria-hidden="true" set:html={serviceIcons[key]} />
+                <div class="w-11 h-11 rounded-2xl bg-tint text-primary border border-border-glass inline-flex items-center justify-center" aria-hidden="true" set:html={serviceIcons[key]} />
                 <span class="font-mono text-[11px] uppercase tracking-[0.12em] text-primary">{t.services.items[key].tag}</span>
               </div>
-              <h3 class="text-[17px] font-semibold text-ink mb-2">{t.services.items[key].title}</h3>
+              <h3 class="text-[17.5px] font-semibold tracking-tight text-ink mb-2">{t.services.items[key].title}</h3>
               <p class="text-[14.5px] text-ink-muted leading-[1.68]">{t.services.items[key].desc}</p>
             </article>
           ))}
         </div>
 
-        <div class="rc-card p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+        <div class="glass-card p-6 sm:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
           <div class="space-y-2 max-w-2xl">
             <div class="text-[11.5px] font-mono font-semibold uppercase tracking-[0.14em] text-primary">
               {t.services.availabilityTitle}
@@ -156,10 +156,10 @@ const serviceIcons: Record<ServiceKey, string> = {
             <p class="text-[13.5px] text-ink-muted pt-1">{t.services.directNote}</p>
           </div>
           <div class="flex flex-wrap gap-2.5 shrink-0">
-            <a href="mailto:i@egleba.ru" class="rc-btn-primary inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-[14px] font-medium">
+            <a href="mailto:i@egleba.ru" class="glass-ruby inline-flex items-center gap-2 px-5 py-2.5 text-[14px] font-semibold">
               <span>{t.services.ctaEmail}</span>
             </a>
-            <a href="https://t.me/egleba" target="_blank" rel="noopener noreferrer" class="rc-btn-glass inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-[14px] font-medium">
+            <a href="https://t.me/egleba" target="_blank" rel="noopener noreferrer" class="glass-pill inline-flex items-center gap-2 px-5 py-2.5 text-[14px] font-medium">
               <span>{t.services.ctaTelegram}</span>
             </a>
           </div>
@@ -172,18 +172,18 @@ const serviceIcons: Record<ServiceKey, string> = {
       <div class="max-w-5xl mx-auto">
         <div class="mb-8">
           <div class="font-mono text-[11.5px] uppercase tracking-[0.16em] text-primary mb-2">{t.sections.contributions}</div>
-          <h2 class="text-[clamp(1.7rem,3.2vw,2.2rem)] font-bold tracking-tight text-ink">{t.contributions.label}</h2>
+          <h2 class="text-[clamp(1.7rem,3.2vw,2.25rem)] font-bold tracking-[-0.02em] text-ink">{t.contributions.label}</h2>
           <p class="text-[15px] text-ink-muted mt-1.5 max-w-3xl">{t.contributions.subtitle}</p>
         </div>
 
         <div class="grid md:grid-cols-2 gap-4">
           {contributions.map((entry) => (
-            <article class="rc-card rc-card-interactive p-6 flex flex-col">
+            <article class="glass-card glass-card-interactive p-6 flex flex-col">
               <div class="flex items-center justify-between gap-2 mb-2.5 font-mono text-[11.5px] uppercase tracking-wider">
                 <span class="text-primary font-semibold">{entry.org}</span>
                 <span class="text-ink-muted">{entry.code}</span>
               </div>
-              <h3 class="text-[17px] font-semibold text-ink mb-2">
+              <h3 class="text-[17.5px] font-semibold tracking-tight text-ink mb-2">
                 {t.contributions.items[entry.key].title}
               </h3>
               <p class="text-[14.5px] text-ink-muted leading-[1.68] mb-5">
@@ -191,10 +191,10 @@ const serviceIcons: Record<ServiceKey, string> = {
               </p>
               <div class="flex flex-wrap gap-2 mt-auto">
                 {entry.links.map((link) => (
-                  <a href={link.url} target="_blank" rel="noopener noreferrer" class="rc-chip font-mono text-[12px]">
+                  <a href={link.url} target="_blank" rel="noopener noreferrer" class="glass-chip font-mono text-[12px]">
                     <span>{link.label}</span>
                     {link.badge && (
-                      <span class="px-1.5 py-0.5 rounded-md text-[10px] font-sans font-semibold bg-tint text-tint-ink">
+                      <span class="px-1.5 py-0.5 rounded-full text-[10px] font-sans font-semibold bg-tint text-tint-ink">
                         {link.badge}
                       </span>
                     )}
@@ -212,21 +212,21 @@ const serviceIcons: Record<ServiceKey, string> = {
     <section id="about" class="py-12 px-5 sm:px-8">
       <div class="max-w-5xl mx-auto">
         <div class="font-mono text-[11.5px] uppercase tracking-[0.16em] text-primary mb-2">{t.sections.about}</div>
-        <h2 class="text-[clamp(1.7rem,3.2vw,2.2rem)] font-bold tracking-tight text-ink mb-7">{t.about.label}</h2>
-        <div class="grid lg:grid-cols-5 gap-6">
-          <div class="lg:col-span-3 rc-card p-6 sm:p-7 space-y-4 text-[15.5px] text-ink-muted leading-[1.75]">
+        <h2 class="text-[clamp(1.7rem,3.2vw,2.25rem)] font-bold tracking-[-0.02em] text-ink mb-7">{t.about.label}</h2>
+        <div class="grid lg:grid-cols-5 gap-5">
+          <div class="lg:col-span-3 glass-card p-6 sm:p-7 space-y-4 text-[15.5px] text-ink-muted leading-[1.75]">
             <p>{t.about.p1}</p>
             <p>{t.about.p2}</p>
             <p>{t.about.p3}</p>
           </div>
           <div class="lg:col-span-2 space-y-4">
-            <div class="rc-card p-6">
+            <div class="glass-card p-6">
               <div class="text-[11.5px] font-mono font-semibold uppercase tracking-[0.14em] text-primary mb-2.5">
                 {t.about.philosophyLabel}
               </div>
               <p class="text-[14px] text-ink-muted leading-[1.7]">{t.about.philosophy}</p>
             </div>
-            <div class="rc-card p-6">
+            <div class="glass-card p-6">
               <div class="text-[11.5px] font-mono font-semibold uppercase tracking-[0.14em] text-primary mb-3">
                 {t.about.focusLabel}
               </div>
@@ -249,24 +249,24 @@ const serviceIcons: Record<ServiceKey, string> = {
       <div class="max-w-5xl mx-auto">
         <div class="mb-8">
           <div class="font-mono text-[11.5px] uppercase tracking-[0.16em] text-primary mb-2">{t.sections.experience}</div>
-          <h2 class="text-[clamp(1.7rem,3.2vw,2.2rem)] font-bold tracking-tight text-ink">{t.experience.label}</h2>
+          <h2 class="text-[clamp(1.7rem,3.2vw,2.25rem)] font-bold tracking-[-0.02em] text-ink">{t.experience.label}</h2>
           <p class="text-[15px] text-ink-muted mt-1.5">{t.experience.subtitle}</p>
         </div>
 
         <ol class="relative border-l border-border-glass ml-2.5 space-y-5 max-w-3xl">
           {t.experience.items.map((item) => (
             <li class="pl-7 relative">
-              <span class="absolute -left-[5.5px] top-6 w-2.5 h-2.5 rounded-full bg-primary ring-4 ring-canvas" aria-hidden="true"></span>
-              <div class="rc-card rc-card-interactive p-5 sm:p-6">
-                <span class="inline-block font-mono text-[11.5px] font-semibold px-2.5 py-0.5 rounded-md bg-tint text-tint-ink mb-2">
+              <span class="absolute -left-[5.5px] top-7 w-2.5 h-2.5 rounded-full bg-primary ring-4 ring-canvas shadow-[0_0_10px_var(--gl-ruby)]" aria-hidden="true"></span>
+              <div class="glass-card glass-card-interactive p-6">
+                <span class="inline-block font-mono text-[11.5px] font-semibold px-3 py-0.5 rounded-full bg-tint text-tint-ink mb-2.5">
                   {item.year}
                 </span>
-                <h3 class="text-[17px] font-semibold text-ink leading-snug">{item.title}</h3>
+                <h3 class="text-[17.5px] font-semibold tracking-tight text-ink leading-snug">{item.title}</h3>
                 {item.company && <div class="text-[13.5px] font-medium text-primary mt-0.5 mb-2">{item.company}</div>}
                 <p class="text-[14.5px] text-ink-muted leading-[1.68]">{item.desc}</p>
                 <div class="flex flex-wrap gap-1.5 mt-3.5">
                   {item.tags.map((tag) => (
-                    <span class="px-2.5 py-0.5 rounded-md text-[11.5px] font-mono bg-tint/60 text-ink-muted border border-border-glass">
+                    <span class="px-2.5 py-0.5 rounded-full text-[11.5px] font-mono bg-tint/60 text-ink-muted border border-border-glass">
                       {tag}
                     </span>
                   ))}
@@ -289,17 +289,17 @@ const serviceIcons: Record<ServiceKey, string> = {
       <div class="max-w-5xl mx-auto">
         <div class="mb-8">
           <div class="font-mono text-[11.5px] uppercase tracking-[0.16em] text-primary mb-2">{t.sections.projects}</div>
-          <h2 class="text-[clamp(1.7rem,3.2vw,2.2rem)] font-bold tracking-tight text-ink">{t.projects.label}</h2>
+          <h2 class="text-[clamp(1.7rem,3.2vw,2.25rem)] font-bold tracking-[-0.02em] text-ink">{t.projects.label}</h2>
           <p class="text-[15px] text-ink-muted mt-1.5">{t.projects.subtitle}</p>
         </div>
 
         <div class="grid md:grid-cols-2 gap-4">
           {repos.map((repo) => (
-            <article class="rc-card rc-card-interactive p-5 flex flex-col">
+            <article class="glass-card glass-card-interactive p-6 flex flex-col">
               <div class="flex items-start justify-between gap-3 mb-2">
                 <h3 class="text-[16px] font-mono font-semibold text-primary truncate">{repo.name}</h3>
                 {repo.language && (
-                  <span class="px-2.5 py-0.5 rounded-md text-[11.5px] font-mono bg-tint text-tint-ink shrink-0">
+                  <span class="px-2.5 py-0.5 rounded-full text-[11.5px] font-mono bg-tint text-tint-ink shrink-0">
                     {repo.language}
                   </span>
                 )}
@@ -337,20 +337,20 @@ const serviceIcons: Record<ServiceKey, string> = {
       <div class="max-w-5xl mx-auto">
         <div class="mb-8">
           <div class="font-mono text-[11.5px] uppercase tracking-[0.16em] text-primary mb-2">{t.sections.skills}</div>
-          <h2 class="text-[clamp(1.7rem,3.2vw,2.2rem)] font-bold tracking-tight text-ink">{t.skills.label}</h2>
+          <h2 class="text-[clamp(1.7rem,3.2vw,2.25rem)] font-bold tracking-[-0.02em] text-ink">{t.skills.label}</h2>
           <p class="text-[15px] text-ink-muted mt-1.5">{t.skills.subtitle}</p>
         </div>
 
         <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {skillGroups.map((group) => (
-            <div class="rc-card p-5">
+            <div class="glass-card p-6">
               <div class="flex items-center justify-between gap-2 mb-3.5">
-                <h3 class="text-[14px] font-semibold text-ink">{t.skills[group.key]}</h3>
+                <h3 class="text-[14.5px] font-semibold text-ink">{t.skills[group.key]}</h3>
                 <span class="font-mono text-[11px] text-primary">{group.code}</span>
               </div>
               <div class="flex flex-wrap gap-1.5">
                 {group.items.map((item) => (
-                  <span class="px-2.5 py-1 rounded-lg text-[12px] bg-tint/55 text-ink border border-border-glass">
+                  <span class="px-2.5 py-1 rounded-full text-[12px] bg-tint/55 text-ink border border-border-glass">
                     {item}
                   </span>
                 ))}
@@ -364,9 +364,9 @@ const serviceIcons: Record<ServiceKey, string> = {
     <!-- 07 // Direct Channel -->
     <section id="contact" class="py-12 px-5 sm:px-8">
       <div class="max-w-5xl mx-auto">
-        <div class="rc-card p-8 sm:p-10 text-center">
+        <div class="glass-card p-8 sm:p-10 text-center">
           <div class="font-mono text-[11.5px] uppercase tracking-[0.16em] text-primary mb-2">{t.sections.contact}</div>
-          <h2 class="text-[clamp(1.7rem,3.2vw,2.2rem)] font-bold tracking-tight text-ink mb-3">{t.contact.label}</h2>
+          <h2 class="text-[clamp(1.7rem,3.2vw,2.25rem)] font-bold tracking-[-0.02em] text-ink mb-3">{t.contact.label}</h2>
           <p class="text-[15.5px] text-ink-muted leading-relaxed max-w-xl mx-auto mb-3">{t.contact.text}</p>
           <p class="text-[12.5px] font-mono font-medium text-closed mb-7">{t.contact.closedNotice}</p>
 
@@ -377,8 +377,8 @@ const serviceIcons: Record<ServiceKey, string> = {
                 target={link.href.startsWith('mailto:') ? undefined : '_blank'}
                 rel={link.href.startsWith('mailto:') ? undefined : 'noopener noreferrer'}
                 class={link.primary
-                  ? 'rc-btn-primary inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-[14px] font-medium'
-                  : 'rc-btn-glass inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-[14px] font-medium'}
+                  ? 'glass-ruby inline-flex items-center gap-2 px-5 py-2.5 text-[14px] font-semibold'
+                  : 'glass-pill inline-flex items-center gap-2 px-4 py-2.5 text-[14px] font-medium'}
               >
                 <span set:html={link.svg} />
                 <span>{link.label}</span>
@@ -388,7 +388,7 @@ const serviceIcons: Record<ServiceKey, string> = {
               type="button"
               data-share
               data-copied={t.contact.copied}
-              class="rc-btn-glass inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-[14px] font-medium text-ink-muted"
+              class="glass-pill inline-flex items-center gap-2 px-4 py-2.5 text-[14px] font-medium text-ink-muted"
             >
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
               <span data-share-label>{t.contact.share}</span>
@@ -414,7 +414,7 @@ const serviceIcons: Record<ServiceKey, string> = {
   <button
     type="button"
     data-back-to-top
-    class="no-print fixed bottom-5 right-5 w-11 h-11 rounded-xl rc-btn-primary inline-flex items-center justify-center z-40"
+    class="no-print fixed bottom-5 right-5 w-11 h-11 glass-ruby inline-flex items-center justify-center z-40"
     aria-label="Back to top"
   >
     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 10l7-7m0 0l7 7m-7-7v18"/></svg>
