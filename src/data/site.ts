@@ -115,17 +115,17 @@ export const skillGroups: SkillGroup[] = [
   {
     key: 'languages',
     code: '03',
-    items: ['C++20 / C++23 (WG21)', 'C17 / C23', 'Python 3', 'Obj-C++', 'x86-64 / Syscall Internals', 'C++ Contracts (P2900)'],
+    items: ['C++20 / C++23 (WG21)', 'C17 / C23', 'constexpr Math', 'Multithreading', 'Python 3', 'Obj-C++', 'C++ Contracts (P2900)'],
   },
   {
     key: 'systems',
     code: '04',
-    items: ['CMake (Presets, CPack)', 'Ninja', 'Clang / LLVM / Xcode', 'Linux (ALT, Fedora)', 'Windows MSVC', 'Android NDK / iOS', 'Docker / Podman', 'GitHub Actions / GitLab CI'],
+    items: ['CMake Build Tuning', 'CTest / doctest', 'CI/CD (GitHub · GitLab · TeamCity)', 'Ninja', 'Clang / LLVM / Xcode', 'Linux / Windows / macOS', 'Android NDK / iOS', 'Docker / Podman'],
   },
   {
     key: 'engine',
     code: '05',
-    items: ['SDL3 (GPU, Input, Audio)', 'OpenGL / GLSL', 'Tracy Profiler', 'RenderDoc', 'Wwise Audio', 'Hot-Reload Systems'],
+    items: ['SDL3 (GPU, Input, Audio)', 'Wwise Live Project Switch', 'Multithreaded Hot-Reload', 'OpenGL / GLSL', 'Tracy Profiler', 'RenderDoc'],
   },
   {
     key: 'leadership',
