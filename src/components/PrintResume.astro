@@ -10,34 +10,34 @@ const { lang } = Astro.props;
 const t = languages[lang];
 ---
 
-<!-- Clean, ATS-friendly A4 resume rendered only via @media print -->
+<!-- Clean, ATS-friendly A4 dossier resume rendered only via @media print -->
 <div class="print-only max-w-[210mm] mx-auto p-[18mm] text-slate-900 bg-white font-sans text-[10.5pt] leading-relaxed">
   <header class="border-b-2 border-slate-900 pb-3.5 mb-5">
     <div class="flex items-baseline justify-between gap-4">
       <h1 class="text-[24pt] font-bold tracking-tight">Evgeniy Gleba</h1>
-      <span class="text-[9.5pt] font-mono text-slate-600">Consulting from $150/hr · Closed to full-time roles</span>
+      <span class="text-[9.5pt] font-mono text-slate-600">Direct Consulting from $150/hr · Closed to full-time roles</span>
     </div>
     <p class="text-[11pt] text-slate-700 mt-1">
-      R&amp;D Systems Engineer · Technical Organizer · Reverse Engineering &amp; OSINT Researcher
+      R&amp;D Systems Engineer · Technical Organizer · Intelligence &amp; Security Analyst
     </p>
     <div class="flex flex-wrap gap-x-4 gap-y-1 mt-2 text-[9.5pt] text-slate-600 font-mono">
       <span>i@egleba.ru</span>
       <span>e-gleba.github.io</span>
       <span>github.com/e-gleba</span>
       <span>t.me/egleba</span>
-      <span>Minsk, Belarus</span>
+      <span>Minsk, Belarus (53.90°N 27.56°E)</span>
     </div>
   </header>
 
   <section class="mb-4">
-    <h2 class="text-[11pt] font-bold uppercase tracking-wider border-b border-slate-300 pb-1 mb-2">Summary</h2>
+    <h2 class="text-[11pt] font-bold uppercase tracking-wider border-b border-slate-300 pb-1 mb-2">Profile</h2>
     <p class="text-[10pt] text-slate-800">
-      R&amp;D systems engineer and technical organizer with 3+ years shipping cross-platform C++ in production game engines (Lesta Games, 10M+ active players across 5 native platforms from a single CMake tree). Experienced in reverse engineering, anti-cheat and runtime integrity diagnostics, and discreet private information research (OSINT). Available directly for independent consulting starting from $150/hr; currently closed to full-time employment.
+      R&amp;D systems engineer, technical organizer, and independent analyst with 3+ years shipping cross-platform C++ in production game engines (Lesta Games, 10M+ active players across 5 native platforms from a single CMake tree). Background spans defense simulation leadership, radiophysics/aerospace telemetry (CubeSat-2), reverse engineering and anti-cheat diagnostics, and discreet private information research (OSINT &amp; public-record/policy intelligence). Available directly for independent consulting starting from $150/hr; closed to full-time employment.
     </p>
   </section>
 
   <section class="mb-4">
-    <h2 class="text-[11pt] font-bold uppercase tracking-wider border-b border-slate-300 pb-1 mb-2">Core Capabilities</h2>
+    <h2 class="text-[11pt] font-bold uppercase tracking-wider border-b border-slate-300 pb-1 mb-2">Disciplines &amp; Tooling</h2>
     <div class="grid grid-cols-2 gap-x-6 gap-y-1.5 text-[9.5pt]">
       {skillGroups.map((group) => (
         <div>
@@ -48,7 +48,7 @@ const t = languages[lang];
   </section>
 
   <section class="mb-4">
-    <h2 class="text-[11pt] font-bold uppercase tracking-wider border-b border-slate-300 pb-1 mb-2">Experience</h2>
+    <h2 class="text-[11pt] font-bold uppercase tracking-wider border-b border-slate-300 pb-1 mb-2">Service Record</h2>
     <div class="space-y-2.5 text-[9.5pt]">
       {t.experience.items.map((item) => (
         <div class="flex gap-3">
@@ -64,10 +64,10 @@ const t = languages[lang];
   </section>
 
   <section class="mb-4">
-    <h2 class="text-[11pt] font-bold uppercase tracking-wider border-b border-slate-300 pb-1 mb-2">Upstream Contributions &amp; Open Source</h2>
+    <h2 class="text-[11pt] font-bold uppercase tracking-wider border-b border-slate-300 pb-1 mb-2">Upstream Record &amp; Open Source</h2>
     <ul class="list-disc pl-5 space-y-1 text-[9.5pt] text-slate-800">
       <li><strong>Firebase iOS SDK (Google) — Issue #15896:</strong> Diagnosed upload-symbols 3.20 CoreSymbolication invalid-path crash &amp; SEGFAULT on headless macOS CI runners; directly led to upstream fix (PR #16007 / Firebase SDK 12.12.1).</li>
-      <li><strong>CMake (Kitware) — MR !12871 &amp; Work Item #23505:</strong> Authored upstream Xcode target_sources documentation fix (CMake 4.6.0) and engaged in upstream API &amp; naming design discussions for transitive install(TARGETS).</li>
+      <li><strong>CMake (Kitware) — MR !12871 &amp; Work Item #23505:</strong> Authored upstream Xcode target_sources documentation fix (CMake 4.6.0) and negotiated upstream API &amp; naming design for transitive install(TARGETS).</li>
       <li><strong>SDL3 (libsdl-org/SDL) — Pull Request #16554:</strong> Upstream SDL3 contribution backed by cross-platform production engine integration.</li>
       <li><strong>Diagnostics &amp; Open Tooling:</strong> GModPatchTool #232 (glibc static-TLS root-cause, linked in official FAQ); airstrike3d-tools, cmake_template, euengine, and public C++/CMake engineering handbooks.</li>
     </ul>

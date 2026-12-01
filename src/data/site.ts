@@ -2,11 +2,16 @@
 
 import type { ServiceKey, ContributionKey, SkillKey } from './i18n';
 
+export const dossierMeta = {
+  id: 'DOSSIER // E-GLEBA',
+  coords: '53.90°N 27.56°E',
+} as const;
+
 export const serviceKeys: readonly ServiceKey[] = [
+  'osint',
+  'anticheat',
   'systems',
   'rd',
-  'anticheat',
-  'osint',
 ] as const;
 
 export interface ContributionLink {
@@ -17,6 +22,7 @@ export interface ContributionLink {
 
 export interface ContributionEntry {
   key: ContributionKey;
+  code: string;
   org: string;
   links: ContributionLink[];
 }
@@ -24,6 +30,7 @@ export interface ContributionEntry {
 export const contributions: ContributionEntry[] = [
   {
     key: 'firebase',
+    code: 'REC-01',
     org: 'Google · Firebase',
     links: [
       {
@@ -35,6 +42,7 @@ export const contributions: ContributionEntry[] = [
   },
   {
     key: 'cmake',
+    code: 'REC-02',
     org: 'Kitware · CMake',
     links: [
       {
@@ -51,6 +59,7 @@ export const contributions: ContributionEntry[] = [
   },
   {
     key: 'sdl3',
+    code: 'REC-03',
     org: 'Simple DirectMedia Layer',
     links: [
       {
@@ -62,6 +71,7 @@ export const contributions: ContributionEntry[] = [
   },
   {
     key: 'diagnostics',
+    code: 'REC-04',
     org: 'Linux & Engineering Docs',
     links: [
       {
@@ -87,33 +97,40 @@ export const contributions: ContributionEntry[] = [
 
 export interface SkillGroup {
   key: SkillKey;
+  code: string;
   items: string[];
 }
 
 export const skillGroups: SkillGroup[] = [
   {
-    key: 'languages',
-    items: ['C++20 / C++23', 'C17 / C23', 'Python 3', 'Obj-C++', 'Bash / PowerShell', 'C++ Contracts / constexpr'],
-  },
-  {
-    key: 'systems',
-    items: ['CMake (Presets, CPack)', 'Ninja', 'Clang / LLVM / Xcode', 'Linux (ALT, Fedora)', 'Windows MSVC', 'Android NDK / iOS', 'GitHub Actions / GitLab CI', 'Docker / Ansible'],
-  },
-  {
-    key: 'engine',
-    items: ['SDL3 (GPU, Input, Audio)', 'OpenGL / GLSL', 'Tracy Profiler', 'RenderDoc', 'Wwise Audio', 'Hot-Reload Systems'],
+    key: 'osint',
+    code: '01',
+    items: ['Private Info Research (OSINT)', 'Political & Public-Record Analysis', 'Entity & Attribution Mapping', 'Shodan / Nmap / Infrastructure', 'OPSEC & Hardware Auth (YubiKey)', 'Verifiable Intelligence Briefs'],
   },
   {
     key: 'anticheat',
-    items: ['Anti-Cheat Diagnostics', 'Runtime Integrity Analysis', 'Ghidra / Cutter', 'Memory Inspection', 'API Hooking & Injection', 'Binary Patching'],
+    code: '02',
+    items: ['Anti-Cheat Diagnostics', 'Runtime Integrity Analysis', 'Ghidra / Rizin / radare2', 'GDB / LLDB', 'Memory & ABI Analysis', 'API Hooking · Mach-O / PE'],
   },
   {
-    key: 'osint',
-    items: ['Private Information Research', 'OSINT Methodology', 'Technical Attribution', 'Digital Footprint Audits', 'Infrastructure Mapping', 'Structured Intel Briefs'],
+    key: 'languages',
+    code: '03',
+    items: ['C++20 / C++23 (WG21)', 'C17 / C23', 'Python 3', 'Obj-C++', 'x86-64 / Syscall Internals', 'C++ Contracts (P2900)'],
+  },
+  {
+    key: 'systems',
+    code: '04',
+    items: ['CMake (Presets, CPack)', 'Ninja', 'Clang / LLVM / Xcode', 'Linux (ALT, Fedora)', 'Windows MSVC', 'Android NDK / iOS', 'Docker / Podman', 'GitHub Actions / GitLab CI'],
+  },
+  {
+    key: 'engine',
+    code: '05',
+    items: ['SDL3 (GPU, Input, Audio)', 'OpenGL / GLSL', 'Tracy Profiler', 'RenderDoc', 'Wwise Audio', 'Hot-Reload Systems'],
   },
   {
     key: 'leadership',
-    items: ['R&D Technical Organization', 'Architecture & Code Review', 'Static Analysis (clang-tidy)', 'Neovim / CLion / GDB / LLDB', 'AI-Assisted Engineering'],
+    code: '06',
+    items: ['R&D Technical Organization', 'Aerospace & Telemetry R&D', 'Static Analysis (clang-tidy)', 'Godbolt / Dogbolt / ABI Explorer', 'Neovim / CLion / Tmux / Alacritty'],
   },
 ];
 

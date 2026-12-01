@@ -13,8 +13,8 @@ interface Props {
 const {
   lang,
   isHome = false,
-  title = 'Evgeniy Gleba — R&D Systems Engineer & Independent Consultant',
-  description = 'Cross-platform C++ systems, technical R&D organization, reverse engineering, anti-cheat diagnostics, and private information research (OSINT). Independent consulting from $150/hr.',
+  title = 'Evgeniy Gleba — R&D Systems Engineer · Technical & Intelligence Analyst',
+  description = 'Cross-platform C++ systems, technical R&D organization, reverse engineering & anti-cheat diagnostics, OSINT, and policy/geopolitical research. Independent consulting from $150/hr.',
 } = Astro.props;
 
 const site = 'https://e-gleba.github.io';
@@ -26,7 +26,7 @@ const person = {
   name: 'Evgeniy Gleba',
   url: site,
   email: 'i@egleba.ru',
-  jobTitle: 'R&D Systems Engineer & Technical Organizer',
+  jobTitle: 'R&D Systems Engineer & Technical Intelligence Analyst',
   knowsAbout: [
     'C++',
     'CMake',
@@ -34,9 +34,11 @@ const person = {
     'Game Engine Architecture',
     'Technical R&D Leadership',
     'Reverse Engineering',
-    'Anti-Cheat Research',
+    'Anti-Cheat Diagnostics',
     'OSINT',
     'Private Information Research',
+    'Policy & Regulatory Intelligence',
+    'Aerospace Telemetry',
   ],
   sameAs: [
     'https://github.com/e-gleba',
@@ -55,8 +57,8 @@ const person = {
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <meta name="description" content={description} />
   <meta name="color-scheme" content="light dark" />
-  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#111318" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#faf9fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0a0810" media="(prefers-color-scheme: dark)" />
   <meta name="robots" content="index, follow" />
   <meta name="author" content="Evgeniy Gleba" />
   <meta property="og:title" content={title} />
@@ -70,7 +72,7 @@ const person = {
 
   <script type="application/ld+json" set:html={JSON.stringify(person)} />
 
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%230B57D0'/%3E%3Cpath d='M43 20H24a6 6 0 0 0-6 6v12a6 6 0 0 0 6 6h19M18 32h21' stroke='%23ffffff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%236D28D9'/%3E%3Cstop offset='100%25' stop-color='%23BE123C'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Cpath d='M43 20H24a6 6 0 0 0-6 6v12a6 6 0 0 0 6 6h19M18 32h21' stroke='%23ffffff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
   <link rel="canonical" href={canonical} />
   <link rel="alternate" hreflang="en" href={`${site}/`} />
   <link rel="alternate" hreflang="ru" href={`${site}/ru/`} />
@@ -94,7 +96,7 @@ const person = {
   </script>
 </head>
 
-<body class="bg-surface text-ink font-sans transition-colors duration-200">
+<body class="text-ink font-sans transition-colors duration-200">
   <slot />
 
   <script>
@@ -130,7 +132,7 @@ const person = {
             await navigator.share({ title, url });
             return;
           } catch {
-            // Fall back to clipboard if user cancels or platform rejects
+            // Fall back to clipboard
           }
         }
         try {
@@ -141,7 +143,7 @@ const person = {
             setTimeout(() => { label.textContent = orig; }, 1800);
           }
         } catch {
-          // Ignore clipboard permissions error
+          // Ignore clipboard error
         }
       });
     });
