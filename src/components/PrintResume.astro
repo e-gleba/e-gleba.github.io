@@ -1,49 +1,60 @@
 ---
 import { languages, type Language } from '../data/i18n';
+import { skillGroups } from '../data/site';
 
 interface Props {
   lang: Language;
 }
 
 const { lang } = Astro.props;
-const items = languages[lang].experience.items;
+const t = languages[lang];
 ---
 
-<!-- Print resume — visible only via @media print -->
-<div class="print-only max-w-[210mm] mx-auto p-[20mm] text-slate-900 bg-white font-sans text-[11pt] leading-relaxed">
-  <header class="border-b-2 border-slate-900 pb-4 mb-6">
-    <h1 class="text-[28pt] font-bold tracking-tight">Evgeniy Gleba</h1>
-    <p class="text-[12pt] text-slate-600 mt-1">C++ Systems Engineer · Game Engine Developer · Reverse Engineer</p>
-    <div class="flex flex-wrap gap-x-4 gap-y-1 mt-2 text-[10pt] text-slate-700">
+<!-- Clean, ATS-friendly A4 resume rendered only via @media print -->
+<div class="print-only max-w-[210mm] mx-auto p-[18mm] text-slate-900 bg-white font-sans text-[10.5pt] leading-relaxed">
+  <header class="border-b-2 border-slate-900 pb-3.5 mb-5">
+    <div class="flex items-baseline justify-between gap-4">
+      <h1 class="text-[24pt] font-bold tracking-tight">Evgeniy Gleba</h1>
+      <span class="text-[9.5pt] font-mono text-slate-600">Consulting from $150/hr · Closed to full-time roles</span>
+    </div>
+    <p class="text-[11pt] text-slate-700 mt-1">
+      R&amp;D Systems Engineer · Technical Organizer · Reverse Engineering &amp; OSINT Researcher
+    </p>
+    <div class="flex flex-wrap gap-x-4 gap-y-1 mt-2 text-[9.5pt] text-slate-600 font-mono">
       <span>i@egleba.ru</span>
+      <span>e-gleba.github.io</span>
       <span>github.com/e-gleba</span>
       <span>t.me/egleba</span>
       <span>Minsk, Belarus</span>
     </div>
   </header>
-  <section class="mb-5">
-    <h2 class="text-[12pt] font-bold uppercase tracking-wider border-b border-slate-300 pb-1 mb-2">Professional Summary</h2>
-    <p class="text-[10.5pt]">Systems engineer with 3+ years shipping cross-platform C++ in production game engines. Specialized in performance-critical systems: graphics pipelines, asset streaming, memory management. Proven track record at Lesta Games (Engine Core, Tanks Blitz). Reverse engineering background with published open-source tooling. 30+ public repositories, 5-platform deployment (Linux, Windows, macOS, iOS, Android).</p>
+
+  <section class="mb-4">
+    <h2 class="text-[11pt] font-bold uppercase tracking-wider border-b border-slate-300 pb-1 mb-2">Summary</h2>
+    <p class="text-[10pt] text-slate-800">
+      R&amp;D systems engineer and technical organizer with 3+ years shipping cross-platform C++ in production game engines (Lesta Games, 10M+ active players across 5 native platforms from a single CMake tree). Experienced in reverse engineering, anti-cheat and runtime integrity diagnostics, and discreet private information research (OSINT). Available directly for independent consulting starting from $150/hr; currently closed to full-time employment.
+    </p>
   </section>
-  <section class="mb-5">
-    <h2 class="text-[12pt] font-bold uppercase tracking-wider border-b border-slate-300 pb-1 mb-2">Core Competencies</h2>
-    <div class="grid grid-cols-2 gap-x-6 gap-y-1 text-[10pt]">
-      <div><strong class="text-[10.5pt]">Languages:</strong> C++20/23, C17/23, Python 3, Bash/PowerShell</div>
-      <div><strong class="text-[10.5pt]">Systems:</strong> CMake, Linux, Git/GitHub Actions, GitLab CI, Docker, LLVM/Clang</div>
-      <div><strong class="text-[10.5pt]">Engine:</strong> SDL3, OpenGL/GLSL, Tracy Profiler, Wwise Audio</div>
-      <div><strong class="text-[10.5pt]">Mobile:</strong> Android SDK/NDK, iOS/Obj-C++, Cross-platform Native</div>
-      <div><strong class="text-[10.5pt]">Reverse Eng:</strong> Ghidra, Cutter, Memory Analysis, Binary Patching</div>
-      <div><strong class="text-[10.5pt]">Practices:</strong> Static Analysis, Generic Programming, constexpr/consteval</div>
+
+  <section class="mb-4">
+    <h2 class="text-[11pt] font-bold uppercase tracking-wider border-b border-slate-300 pb-1 mb-2">Core Capabilities</h2>
+    <div class="grid grid-cols-2 gap-x-6 gap-y-1.5 text-[9.5pt]">
+      {skillGroups.map((group) => (
+        <div>
+          <strong>{languages.en.skills[group.key]}:</strong> {group.items.join(', ')}
+        </div>
+      ))}
     </div>
   </section>
-  <section class="mb-5">
-    <h2 class="text-[12pt] font-bold uppercase tracking-wider border-b border-slate-300 pb-1 mb-2">Professional Experience</h2>
-    <div class="space-y-2 text-[10pt]">
-      {items.map((item) => (
+
+  <section class="mb-4">
+    <h2 class="text-[11pt] font-bold uppercase tracking-wider border-b border-slate-300 pb-1 mb-2">Experience</h2>
+    <div class="space-y-2.5 text-[9.5pt]">
+      {t.experience.items.map((item) => (
         <div class="flex gap-3">
-          <div class="shrink-0 w-20 text-right font-mono font-bold text-[10.5pt]">{item.year}</div>
+          <div class="shrink-0 w-20 text-right font-mono font-semibold text-slate-700">{item.year}</div>
           <div class="flex-1">
-            <div class="font-bold text-[10.5pt]">{item.title}</div>
+            <div class="font-bold text-slate-900">{item.title}</div>
             {item.company && <div class="text-slate-600 italic">{item.company}</div>}
             <div class="text-slate-700">{item.desc}</div>
           </div>
@@ -51,42 +62,19 @@ const items = languages[lang].experience.items;
       ))}
     </div>
   </section>
-  <section class="mb-5">
-    <h2 class="text-[12pt] font-bold uppercase tracking-wider border-b border-slate-300 pb-1 mb-2">Selected Projects</h2>
-    <div class="space-y-3 text-[10pt]">
-      <div>
-        <div class="flex justify-between items-baseline">
-          <strong class="text-[11pt]">airstrike3d-tools</strong>
-          <span class="text-slate-500">github.com/e-gleba/airstrike3d-tools</span>
-        </div>
-        <p class="text-slate-700">Reverse engineering toolkit for AirStrike 3D. Binary analysis, APK asset extraction, game preservation tooling. 23 stars.</p>
-      </div>
-      <div>
-        <div class="flex justify-between items-baseline">
-          <strong class="text-[11pt]">wemod_enhancer</strong>
-          <span class="text-slate-500">github.com/e-gleba/wemod_enhancer</span>
-        </div>
-        <p class="text-slate-700">Zero-dependency WeMod patcher for Steam Deck & Linux — C + Python stdlib rewrite of a 13K-star C# tool. 13 stars and 5 forks in its first week.</p>
-      </div>
-      <div>
-        <div class="flex justify-between items-baseline">
-          <strong class="text-[11pt]">cmake_template</strong>
-          <span class="text-slate-500">github.com/e-gleba/cmake_template</span>
-        </div>
-        <p class="text-slate-700">Production-ready C++ project template. Modern CMake, cross-platform CI/CD, Docker, static analysis integration. 8 stars.</p>
-      </div>
-    </div>
-  </section>
-  <section class="mb-5">
-    <h2 class="text-[12pt] font-bold uppercase tracking-wider border-b border-slate-300 pb-1 mb-2">Community & Soft Skills</h2>
-    <ul class="list-disc pl-5 space-y-1 text-[10pt] text-slate-700">
-      <li><strong>Open source with real users:</strong> airstrike3d-tools (23 ★) adopted by the game-preservation community; research presented at r/cpp Show &amp; Tell (u/Ascendo_Aquila).</li>
-      <li><strong>High-impact bug reports:</strong> GModPatchTool issue #232 — Fedora glibc static-TLS failure. 5 👍, confirmed workaround, now linked from the project's official FAQ.</li>
-      <li><strong>Knowledge sharing:</strong> how-to (C++/CMake cross-compilation guides), dev-glossary, public nvim-config.</li>
+
+  <section class="mb-4">
+    <h2 class="text-[11pt] font-bold uppercase tracking-wider border-b border-slate-300 pb-1 mb-2">Upstream Contributions &amp; Open Source</h2>
+    <ul class="list-disc pl-5 space-y-1 text-[9.5pt] text-slate-800">
+      <li><strong>Firebase iOS SDK (Google) — Issue #15896:</strong> Diagnosed upload-symbols 3.20 CoreSymbolication invalid-path crash &amp; SEGFAULT on headless macOS CI runners; directly led to upstream fix (PR #16007 / Firebase SDK 12.12.1).</li>
+      <li><strong>CMake (Kitware) — MR !12871 &amp; Work Item #23505:</strong> Authored upstream Xcode target_sources documentation fix (CMake 4.6.0) and engaged in upstream API &amp; naming design discussions for transitive install(TARGETS).</li>
+      <li><strong>SDL3 (libsdl-org/SDL) — Pull Request #16554:</strong> Upstream SDL3 contribution backed by cross-platform production engine integration.</li>
+      <li><strong>Diagnostics &amp; Open Tooling:</strong> GModPatchTool #232 (glibc static-TLS root-cause, linked in official FAQ); airstrike3d-tools, cmake_template, euengine, and public C++/CMake engineering handbooks.</li>
     </ul>
   </section>
+
   <section>
-    <h2 class="text-[12pt] font-bold uppercase tracking-wider border-b border-slate-300 pb-1 mb-2">Languages</h2>
-    <p class="text-[10pt]">English (Professional), Russian (Native), Chinese (Conversational)</p>
+    <h2 class="text-[11pt] font-bold uppercase tracking-wider border-b border-slate-300 pb-1 mb-2">Languages</h2>
+    <p class="text-[9.5pt] text-slate-800">English (Professional), Russian (Native), Chinese (Conversational)</p>
   </section>
 </div>
