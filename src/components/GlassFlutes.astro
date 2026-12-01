@@ -1,0 +1,167 @@
+---
+interface Props {
+  tone: 'red' | 'blue' | 'emerald' | 'violet';
+  variant: 'hero' | 'showcase' | 'peek' | 'contact';
+  class?: string;
+}
+
+const { tone, variant, class: className = '' } = Astro.props;
+
+interface Blade {
+  cx: number;
+  w: number;
+  h: number;
+  op: number;
+  pair: number;
+  /** Slight vertical stagger along the blade axis (strictly symmetric across +/- pairs) */
+  dy: number;
+}
+
+const heroBlades: Blade[] = [
+  { cx: -326, w: 16,  h: 360, op: 0.30, pair: 4, dy: 28 },
+  { cx: -264, w: 38,  h: 520, op: 0.58, pair: 3, dy: 14 },
+  { cx: -188, w: 66,  h: 680, op: 0.84, pair: 2, dy: 6 },
+  { cx: -98,  w: 88,  h: 820, op: 0.96, pair: 1, dy: -4 },
+  { cx: 0,    w: 102, h: 920, op: 1.0,  pair: 0, dy: -10 },
+  { cx: 98,   w: 88,  h: 820, op: 0.96, pair: 1, dy: -4 },
+  { cx: 188,  w: 66,  h: 680, op: 0.84, pair: 2, dy: 6 },
+  { cx: 264,  w: 38,  h: 520, op: 0.58, pair: 3, dy: 14 },
+  { cx: 326,  w: 16,  h: 360, op: 0.30, pair: 4, dy: 28 },
+];
+
+const showcaseBlades: Blade[] = [
+  { cx: -230, w: 22, h: 420, op: 0.38, pair: 3, dy: 16 },
+  { cx: -162, w: 54, h: 580, op: 0.80, pair: 2, dy: 6 },
+  { cx: -82,  w: 78, h: 700, op: 0.96, pair: 1, dy: -4 },
+  { cx: 0,    w: 88, h: 760, op: 1.0,  pair: 0, dy: -8 },
+  { cx: 82,   w: 78, h: 700, op: 0.96, pair: 1, dy: -4 },
+  { cx: 162,  w: 54, h: 580, op: 0.80, pair: 2, dy: 6 },
+  { cx: 230,  w: 22, h: 420, op: 0.38, pair: 3, dy: 16 },
+];
+
+const peekBlades: Blade[] = [
+  { cx: -136, w: 32, h: 440, op: 0.50, pair: 2, dy: 12 },
+  { cx: -70,  w: 62, h: 560, op: 0.88, pair: 1, dy: 0 },
+  { cx: 0,    w: 74, h: 640, op: 1.0,  pair: 0, dy: -8 },
+  { cx: 70,   w: 62, h: 560, op: 0.88, pair: 1, dy: 0 },
+  { cx: 136,  w: 32, h: 440, op: 0.50, pair: 2, dy: 12 },
+];
+
+const contactBlades: Blade[] = [
+  { cx: -238, w: 22, h: 360, op: 0.32, pair: 3, dy: 18 },
+  { cx: -168, w: 52, h: 500, op: 0.66, pair: 2, dy: 8 },
+  { cx: -86,  w: 74, h: 620, op: 0.90, pair: 1, dy: 0 },
+  { cx: 0,    w: 86, h: 680, op: 0.98, pair: 0, dy: -6 },
+  { cx: 86,   w: 74, h: 620, op: 0.90, pair: 1, dy: 0 },
+  { cx: 168,  w: 52, h: 500, op: 0.66, pair: 2, dy: 8 },
+  { cx: 238,  w: 22, h: 360, op: 0.32, pair: 3, dy: 18 },
+];
+
+const config = {
+  hero:     { vb: '0 0 1200 740', cx: 600, cy: 345, angle: -38, blades: heroBlades },
+  showcase: { vb: '0 0 760 440',  cx: 390, cy: 220, angle: -38, blades: showcaseBlades },
+  peek:     { vb: '0 0 540 460',  cx: 130, cy: 135, angle: 36,  blades: peekBlades },
+  contact:  { vb: '0 0 1100 560', cx: 550, cy: 295, angle: -38, blades: contactBlades },
+}[variant];
+
+const uid = `flute-${tone}-${variant}`;
+
+function spindlePath(cx: number, w: number, h: number, dy: number): string {
+  const hw = w / 2;
+  const hh = h / 2;
+  const top = dy - hh;
+  const bot = dy + hh;
+  const cTop = dy - hh * 0.56;
+  const cBot = dy + hh * 0.56;
+  return `M ${cx} ${top} C ${cx + hw} ${cTop}, ${cx + hw} ${cBot}, ${cx} ${bot} C ${cx - hw} ${cBot}, ${cx - hw} ${cTop}, ${cx} ${top} Z`;
+}
+
+const paths = config.blades.map((b) => ({
+  ...b,
+  d: spindlePath(b.cx, b.w, b.h, b.dy),
+}));
+---
+
+<div class={`flute-backdrop flute-tone-${tone} flute-variant-${variant} ${className}`} aria-hidden="true">
+  <svg
+    class="flute-svg"
+    viewBox={config.vb}
+    preserveAspectRatio="xMidYMid slice"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <defs>
+      <!-- Sculpted 3D optical glass rib profile: sharp luminous rim -> vivid crest -> deep bevel shadow -->
+      <linearGradient id={`${uid}-grad`} x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%"   stop-color="var(--flute-edge)" stop-opacity="0" />
+        <stop offset="7%"   stop-color="var(--flute-rim)"  stop-opacity="0.92" />
+        <stop offset="25%"  stop-color="var(--flute-peak)" stop-opacity="1" />
+        <stop offset="56%"  stop-color="var(--flute-mid)"  stop-opacity="0.94" />
+        <stop offset="82%"  stop-color="var(--flute-deep)" stop-opacity="0.76" />
+        <stop offset="94%"  stop-color="var(--flute-cool)" stop-opacity="0.62" />
+        <stop offset="100%" stop-color="var(--flute-cool)" stop-opacity="0" />
+      </linearGradient>
+
+      <!-- Traveling refractive optical sheen clipped strictly inside the blades -->
+      <linearGradient id={`${uid}-sheen`} x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%"   stop-color="#ffffff" stop-opacity="0" />
+        <stop offset="28%"  stop-color="#ffffff" stop-opacity="0.06" />
+        <stop offset="50%"  stop-color="#ffffff" stop-opacity="0.40" />
+        <stop offset="72%"  stop-color="#ffffff" stop-opacity="0.06" />
+        <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+      </linearGradient>
+
+      <!-- Secondary counter-phase soft caustic shimmer -->
+      <linearGradient id={`${uid}-caustic`} x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%"   stop-color="#ffffff" stop-opacity="0" />
+        <stop offset="45%"  stop-color="#ffffff" stop-opacity="0.16" />
+        <stop offset="55%"  stop-color="#ffffff" stop-opacity="0.22" />
+        <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+      </linearGradient>
+
+      <!-- Longitudinal end-fade mask so spindle tips dissolve smoothly into the canvas -->
+      <linearGradient id={`${uid}-fade`} x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%"   stop-color="#000000" />
+        <stop offset="16%"  stop-color="#ffffff" />
+        <stop offset="84%"  stop-color="#ffffff" />
+        <stop offset="100%" stop-color="#000000" />
+      </linearGradient>
+
+      <mask id={`${uid}-mask`} maskUnits="userSpaceOnUse" x="-480" y="-490" width="960" height="980">
+        <rect x="-480" y="-490" width="960" height="980" fill={`url(#${uid}-fade)`} />
+      </mask>
+
+      <!-- Exact union silhouette of all symmetric blades for clean specular light sweep -->
+      <clipPath id={`${uid}-clip`}>
+        {paths.map((b) => <path d={b.d} />)}
+      </clipPath>
+
+      <!-- Soft ambient volumetric glow behind the symmetric fan -->
+      <radialGradient id={`${uid}-glow`} cx="50%" cy="46%" r="50%">
+        <stop offset="0%"   stop-color="var(--flute-glow)" stop-opacity="0.34" />
+        <stop offset="55%"  stop-color="var(--flute-glow)" stop-opacity="0.09" />
+        <stop offset="100%" stop-color="var(--flute-glow)" stop-opacity="0" />
+      </radialGradient>
+    </defs>
+
+    <!-- Ambient volumetric glow -->
+    <ellipse cx={config.cx} cy={config.cy} rx="420" ry="260" fill={`url(#${uid}-glow)`} class="flute-glow-orb" />
+
+    <!-- Geometrically locked symmetric fluted prism fan with gentle diagonal drift + optical light waves -->
+    <g transform={`translate(${config.cx} ${config.cy}) rotate(${config.angle})`} mask={`url(#${uid}-mask)`}>
+      <g class="flute-fan-drift">
+        {paths.map((b) => (
+          <g style={`opacity: ${b.op};`}>
+            <path d={b.d} fill={`url(#${uid}-grad)`} class={`flute-blade flute-pair-${b.pair}`} />
+          </g>
+        ))}
+        <g clip-path={`url(#${uid}-clip)`}>
+          <rect x="-420" y="-210" width="840" height="420" fill={`url(#${uid}-sheen)`} class="flute-sheen-band" />
+          <rect x="-420" y="-170" width="840" height="340" fill={`url(#${uid}-caustic)`} class="flute-sheen-band-2" />
+        </g>
+      </g>
+    </g>
+  </svg>
+  <!-- Ultra-fine matte optical glass grain (subtle Raycast film texture) -->
+  <div class="flute-grain"></div>
+</div>

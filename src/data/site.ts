@@ -2,11 +2,6 @@
 
 import type { ServiceKey, ContributionKey, SkillKey } from './i18n';
 
-export const dossierMeta = {
-  id: 'DOSSIER // E-GLEBA',
-  coords: '53.90°N 27.56°E',
-} as const;
-
 export const serviceKeys: readonly ServiceKey[] = [
   'osint',
   'anticheat',
@@ -98,39 +93,46 @@ export const contributions: ContributionEntry[] = [
 export interface SkillGroup {
   key: SkillKey;
   code: string;
+  tone: 'violet' | 'cyan' | 'emerald' | 'amber' | 'indigo' | 'ruby';
   items: string[];
 }
 
 export const skillGroups: SkillGroup[] = [
   {
-    key: 'osint',
+    key: 'leadership',
     code: '01',
-    items: ['Private Info Research (OSINT)', 'Political & Public-Record Analysis', 'Entity & Attribution Mapping', 'Shodan / Nmap / Infrastructure', 'OPSEC & Hardware Auth (YubiKey)', 'Verifiable Intelligence Briefs'],
-  },
-  {
-    key: 'anticheat',
-    code: '02',
-    items: ['Anti-Cheat Diagnostics', 'Runtime Integrity Analysis', 'Ghidra / Rizin / radare2', 'GDB / LLDB', 'Memory & ABI Analysis', 'API Hooking · Mach-O / PE'],
-  },
-  {
-    key: 'languages',
-    code: '03',
-    items: ['C++20 / C++23 (WG21)', 'C17 / C23', 'constexpr Math', 'Multithreading', 'Python 3', 'Obj-C++', 'C++ Contracts (P2900)'],
+    tone: 'violet',
+    items: ['Google Antigravity', 'OpenCode', 'R&D Organization', 'Godbolt / Dogbolt', 'clang-tidy', 'Neovim / CLion'],
   },
   {
     key: 'systems',
-    code: '04',
-    items: ['CMake Build Tuning', 'CTest / doctest', 'CI/CD (GitHub · GitLab · TeamCity)', 'Ninja', 'Clang / LLVM / Xcode', 'Linux / Windows / macOS', 'Android NDK / iOS', 'Docker / Podman'],
+    code: '02',
+    tone: 'cyan',
+    items: ['CMake Build Tuning', 'CTest / doctest', 'CI/CD Pipelines', 'Clang / LLVM / Xcode', 'Linux · Win · macOS', 'iOS · Android NDK'],
   },
   {
     key: 'engine',
-    code: '05',
-    items: ['SDL3 (GPU, Input, Audio)', 'Wwise Live Project Switch', 'Multithreaded Hot-Reload', 'OpenGL / GLSL', 'Tracy Profiler', 'RenderDoc'],
+    code: '03',
+    tone: 'emerald',
+    items: ['SDL3 (GPU · Input)', 'Wwise Live Switch', 'MT Hot-Reload', 'Tracy Profiler', 'OpenGL / GLSL', 'RenderDoc'],
   },
   {
-    key: 'leadership',
+    key: 'languages',
+    code: '04',
+    tone: 'amber',
+    items: ['C++20 / C++23', 'constexpr Math', 'Multithreading', 'C17 / C23', 'Python 3', 'Obj-C++ / P2900'],
+  },
+  {
+    key: 'anticheat',
+    code: '05',
+    tone: 'indigo',
+    items: ['Anti-Cheat Diagnostics', 'Runtime Integrity', 'Ghidra / Rizin', 'GDB / LLDB', 'Memory & ABI', 'Mach-O / PE Hooks'],
+  },
+  {
+    key: 'osint',
     code: '06',
-    items: ['R&D Technical Organization', 'Aerospace & Telemetry R&D', 'Static Analysis (clang-tidy)', 'Godbolt / Dogbolt / ABI Explorer', 'Neovim / CLion / Tmux / Alacritty'],
+    tone: 'ruby',
+    items: ['Private Info Research', 'Public-Record Filings', 'Entity Mapping', 'Shodan / Nmap', 'OPSEC / YubiKey', 'Source-Backed Briefs'],
   },
 ];
 

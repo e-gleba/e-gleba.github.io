@@ -22,6 +22,7 @@ Personal portfolio — multilingual, dark/light, performance-first.
 ## Develop
 
 ```bash
+mise install       # installs Node 24 from mise.toml
 npm install        # once — astro + tailwind toolchain
 npm run dev        # local dev server
 npm run build      # static build -> dist/

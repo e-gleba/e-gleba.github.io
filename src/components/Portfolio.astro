@@ -1,9 +1,11 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Nav from './Nav.astro';
+import GlassFlutes from './GlassFlutes.astro';
+import SkillArt from './SkillArt.astro';
 import PrintResume from './PrintResume.astro';
-import { languages, type Language, type ServiceKey } from '../data/i18n';
-import { dossierMeta, serviceKeys, contributions, skillGroups, contactLinks } from '../data/site';
+import { languages, type Language, type ServiceKey, type SkillKey } from '../data/i18n';
+import { serviceKeys, contributions, skillGroups, contactLinks } from '../data/site';
 import reposData from '../data/repos.json';
 
 interface Props {
@@ -39,139 +41,191 @@ const serviceIcons: Record<ServiceKey, string> = {
   systems: '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 17l6-6-6-6m8 14h8"/></svg>',
   rd: '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>',
 };
+
+const serviceTones: Record<ServiceKey, string> = {
+  osint: 'service-card-aura service-card-ruby',
+  anticheat: 'service-card-aura service-card-violet',
+  systems: 'service-card-aura service-card-cyan',
+  rd: 'service-card-aura service-card-emerald',
+};
+
+const serviceIconTones: Record<ServiceKey, string> = {
+  osint: 'metal-icon-ruby',
+  anticheat: 'metal-icon-violet',
+  systems: 'metal-icon-cyan',
+  rd: 'metal-icon-emerald',
+};
+
+const serviceTagColors: Record<ServiceKey, string> = {
+  osint: 'text-primary',
+  anticheat: 'text-violet',
+  systems: 'text-cyan',
+  rd: 'text-emerald',
+};
+
+const focusIcons: Record<'scope' | 'tests' | 'infra' | 'ai', string> = {
+  scope: '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>',
+  tests: '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>',
+  infra: '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h10"/></svg>',
+  ai: '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v3m0 12v3m9-9h-3M6 12H3m15.364 6.364l-2.121-2.121M8.757 8.757L6.636 6.636m11.728 0l-2.121 2.121M8.757 15.243l-2.121 2.121"/></svg>',
+};
+
+const focusToneClasses = {
+  red:     { icon: 'metal-icon-ruby',    meta: 'text-primary', row: 'bg-tint border-primary/30',       pill: 'bg-primary/15 text-primary font-semibold' },
+  blue:    { icon: 'metal-icon-cyan',    meta: 'text-cyan',    row: 'bg-cyan/12 border-cyan/30',       pill: 'bg-cyan/20 text-cyan font-semibold' },
+  emerald: { icon: 'metal-icon-emerald', meta: 'text-emerald', row: 'bg-emerald/12 border-emerald/30', pill: 'bg-emerald/20 text-emerald font-semibold' },
+  violet:  { icon: 'metal-icon-violet',  meta: 'text-violet',  row: 'bg-violet/12 border-violet/30',   pill: 'bg-violet/20 text-violet font-semibold' },
+} as const;
+
+const skillIcons: Record<SkillKey, string> = {
+  leadership: '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v3m0 12v3m9-9h-3M6 12H3m15.364 6.364l-2.121-2.121M8.757 8.757L6.636 6.636m11.728 0l-2.121 2.121M8.757 15.243l-2.121 2.121"/></svg>',
+  systems: '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 17l6-6-6-6m8 14h8"/></svg>',
+  engine: '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>',
+  languages: '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 9l-3 3 3 3m8-6l3 3-3 3m-5 4l2-14"/></svg>',
+  anticheat: '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
+  osint: '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg>',
+};
+
+const skillAccent = {
+  ruby:    { icon: 'metal-icon-ruby',    dot: 'bg-primary' },
+  violet:  { icon: 'metal-icon-violet',  dot: 'bg-violet' },
+  cyan:    { icon: 'metal-icon-cyan',    dot: 'bg-cyan' },
+  emerald: { icon: 'metal-icon-emerald', dot: 'bg-emerald' },
+  amber:   { icon: 'metal-icon-amber',   dot: 'bg-amber' },
+  indigo:  { icon: 'metal-icon-indigo',  dot: 'bg-indigo' },
+} as const;
+
+const secondaryLinks = contactLinks.filter((l) => !l.primary);
 ---
 
 <Layout lang={lang} isHome={isHome} title={t.meta.title} description={t.meta.description}>
   <Nav lang={lang} nav={t.nav} />
 
   <main class="no-print">
-    <!-- Hero Dossier -->
-    <section id="hero" class="pt-12 pb-12 sm:pt-16 sm:pb-16 px-5 sm:px-8">
-      <div class="max-w-5xl mx-auto">
-        <!-- Dossier Header Strip -->
-        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-7 border-b border-border-glass font-mono text-[11.5px] uppercase tracking-[0.14em] text-ink-muted">
-          <span class="inline-flex items-center gap-2">
-            <span class="w-2 h-2 rounded-full bg-primary shadow-[0_0_10px_var(--gl-ruby)]" aria-hidden="true"></span>
-            <span>{dossierMeta.id}</span>
-          </span>
-          <span>{dossierMeta.coords}</span>
+    <!-- Hero — Seamless symmetric crimson fluted-glass prism fan extending behind the fixed navbar -->
+    <section
+      id="hero"
+      class="hero-stage pt-[calc(8.5rem+var(--inset-top))] pb-16 sm:pt-[calc(10.5rem+var(--inset-top))] sm:pb-24"
+      data-louver-stage
+    >
+      <GlassFlutes tone="red" variant="hero" />
+      <div class="hero-vignette" aria-hidden="true"></div>
+
+      <div class="page-container relative z-10 text-center">
+        <div class="hero-copy max-w-2xl mx-auto">
+          <h1 class="hero-title anim-hero text-[clamp(2.85rem,7.2vw,5.1rem)] font-bold tracking-[-0.035em] leading-[1.03] mb-4">
+            Evgeniy Gleba
+          </h1>
+          <p class="hero-role anim-hero anim-delay-1 text-[clamp(1.05rem,2vw,1.3rem)] font-medium mb-3.5">
+            {t.hero.role}
+          </p>
+          <p class="hero-summary anim-hero anim-delay-1 text-[15.5px] sm:text-[16.5px] leading-[1.7] mb-9">
+            {t.hero.summary}
+          </p>
         </div>
 
-        <div class="flex flex-wrap items-center gap-2.5 mb-6">
-          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-[12.5px] font-mono font-medium bg-closed-bg text-closed border border-closed/20 backdrop-blur-md">
-            <span class="w-1.5 h-1.5 rounded-full bg-closed shrink-0" aria-hidden="true"></span>
-            {t.hero.closedBadge}
-          </span>
-          <a href="#services" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-[12.5px] font-mono font-medium bg-open-bg text-open border border-open/20 backdrop-blur-md hover:opacity-90 transition-opacity">
-            <span class="w-1.5 h-1.5 rounded-full bg-open shrink-0" aria-hidden="true"></span>
-            {t.hero.consultingBadge}
-          </a>
-        </div>
-
-        <h1 class="text-[clamp(2.85rem,6.8vw,4.75rem)] font-bold tracking-[-0.03em] leading-[1.03] mb-3.5">
-          <span class="text-ink">Evgeniy </span><span class="glass-text-ruby">Gleba</span>
-        </h1>
-        <p class="text-[clamp(1.05rem,2.1vw,1.3rem)] font-medium text-ink mb-5">
-          {t.hero.role}
-        </p>
-        <p class="text-[16px] sm:text-[17px] text-ink-muted leading-[1.72] max-w-3xl mb-8">
-          {t.hero.summary}
-        </p>
-
-        <div class="flex flex-wrap items-center gap-3 mb-10">
-          <a href="#services" class="glass-ruby inline-flex items-center gap-2 px-6 py-3 text-[14px] font-semibold">
+        <div class="anim-hero anim-delay-2 flex flex-wrap justify-center items-center gap-3 mb-12">
+          <a href="#services" class="rc-cta-primary inline-flex items-center gap-2 px-6 py-3 text-[14.5px] font-semibold">
             <span>{t.hero.primaryCta}</span>
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6"/></svg>
           </a>
-          <a href="#contributions" class="glass-pill inline-flex items-center gap-2 px-6 py-3 text-[14px] font-medium">
+          <a href="#contributions" class="glass-btn inline-flex items-center gap-2 px-5 py-3 text-[14.5px] font-medium">
             <span>{t.hero.secondaryCta}</span>
           </a>
-          <button type="button" data-print class="glass-pill inline-flex items-center gap-2 px-5 py-3 text-[14px] font-medium">
+          <button type="button" data-print class="glass-btn inline-flex items-center gap-2 px-4 py-3 text-[14.5px] font-medium sm:hidden">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6z"/></svg>
             <span>{t.hero.printCta}</span>
           </button>
         </div>
 
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
-          <div class="glass-card px-5 py-4">
+        <div class="anim-hero anim-delay-3 grid grid-cols-3 gap-3.5 text-left max-w-2xl mx-auto">
+          <div class="glass-card glass-card-elevated px-5 py-4">
             <div class="text-xl sm:text-2xl font-bold font-mono text-ink">3+</div>
             <div class="text-[12.5px] text-ink-muted mt-0.5">{t.metrics.years}</div>
           </div>
-          <div class="glass-card px-5 py-4">
+          <div class="glass-card glass-card-elevated px-5 py-4">
             <div class="text-xl sm:text-2xl font-bold font-mono text-ink">5</div>
             <div class="text-[12.5px] text-ink-muted mt-0.5">{t.metrics.platforms}</div>
           </div>
-          <div class="glass-card px-5 py-4">
-            <div class="text-xl sm:text-2xl font-bold font-mono glass-text-ruby">{t.metrics.rateValue}</div>
-            <div class="text-[12.5px] text-ink-muted mt-0.5">{t.metrics.rateLabel}</div>
-          </div>
-          <div class="glass-card px-5 py-4">
-            <div class="text-xl sm:text-2xl font-bold font-mono text-closed">{t.metrics.jobsValue}</div>
-            <div class="text-[12.5px] text-ink-muted mt-0.5">{t.metrics.jobsLabel}</div>
+          <div class="glass-card glass-card-elevated px-5 py-4">
+            <div class="text-xl sm:text-2xl font-bold font-mono text-primary">30+</div>
+            <div class="text-[12.5px] text-ink-muted mt-0.5">{t.metrics.repos}</div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 01 // Services & Advisory -->
-    <section id="services" class="py-12 px-5 sm:px-8">
-      <div class="max-w-5xl mx-auto">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-          <div>
-            <div class="font-mono text-[11.5px] uppercase tracking-[0.16em] text-primary mb-2">{t.sections.services}</div>
-            <h2 class="text-[clamp(1.7rem,3.2vw,2.25rem)] font-bold tracking-[-0.02em] text-ink">{t.services.label}</h2>
-            <p class="text-[15px] text-ink-muted mt-1.5">{t.services.subtitle}</p>
-          </div>
-          <span class="glass-chip font-mono font-semibold text-[13px] text-tint-ink shrink-0 self-start sm:self-auto">
-            {t.services.ratePill}
-          </span>
+    <!-- Services & Consulting — Interactive Raycast-style showcase cards -->
+    <section id="services" class="py-14" data-reveal>
+      <div class="page-container">
+        <div class="mb-8">
+          <h2 class="text-[clamp(1.7rem,3.2vw,2.25rem)] font-bold tracking-[-0.02em] text-ink">{t.services.label}</h2>
+          <p class="text-[15px] text-ink-muted mt-1.5 max-w-2xl">{t.services.subtitle}</p>
         </div>
 
         <div class="grid md:grid-cols-2 gap-4 mb-5">
           {serviceKeys.map((key) => (
-            <article class="glass-card glass-card-interactive p-6 flex flex-col">
+            <a href="#contact" class={`group glass-card glass-card-interactive ${serviceTones[key]} p-6 flex flex-col`}>
               <div class="flex items-center justify-between gap-3 mb-4">
-                <div class="w-11 h-11 rounded-2xl bg-tint text-primary border border-border-glass inline-flex items-center justify-center" aria-hidden="true" set:html={serviceIcons[key]} />
-                <span class="font-mono text-[11px] uppercase tracking-[0.12em] text-primary">{t.services.items[key].tag}</span>
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class={`metal-icon ${serviceIconTones[key]}`} aria-hidden="true" set:html={serviceIcons[key]} />
+                  <span class={`font-mono text-[11px] uppercase tracking-[0.12em] font-semibold truncate ${serviceTagColors[key]}`}>{t.services.items[key].tag}</span>
+                </div>
+                <span class="w-8 h-8 rounded-[9px] border border-border-glass inline-flex items-center justify-center text-ink-muted group-hover:text-ink group-hover:border-primary/40 transition-colors shrink-0" aria-hidden="true">
+                  <svg class="w-4 h-4 transition-transform group-hover:translate-x-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                </span>
               </div>
-              <h3 class="text-[17.5px] font-semibold tracking-tight text-ink mb-2">{t.services.items[key].title}</h3>
+
+              <h3 class="text-[18px] font-semibold tracking-tight text-ink mb-2">{t.services.items[key].title}</h3>
               <p class="text-[14.5px] text-ink-muted leading-[1.68]">{t.services.items[key].desc}</p>
-            </article>
+            </a>
           ))}
         </div>
 
-        <div class="glass-card p-6 sm:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
-          <div class="space-y-2 max-w-2xl">
-            <div class="text-[11.5px] font-mono font-semibold uppercase tracking-[0.14em] text-primary">
-              {t.services.availabilityTitle}
+        <!-- Raycast-style Electric-Blue Diagonal Glass Louver Card (clean left text | blue louvers + frosted panel on right, zero overlap) -->
+        <div class="cyan-showcase grid lg:grid-cols-12 items-stretch">
+          <div class="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-center space-y-3">
+            <div class="inline-flex items-center gap-2 text-[15.5px] font-semibold text-ink">
+              <svg class="w-4 h-4 text-cyan shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+              <span>{t.services.briefTitle}</span>
             </div>
-            <div class="flex items-start gap-2.5 text-[14.5px] text-ink">
-              <span class="w-2 h-2 rounded-full bg-closed mt-2 shrink-0" aria-hidden="true"></span>
-              <span>{t.services.employmentClosed}</span>
-            </div>
-            <div class="flex items-start gap-2.5 text-[14.5px] text-ink">
-              <span class="w-2 h-2 rounded-full bg-open mt-2 shrink-0" aria-hidden="true"></span>
-              <span>{t.services.consultingOpen}</span>
-            </div>
-            <p class="text-[13.5px] text-ink-muted pt-1">{t.services.directNote}</p>
+            <p class="text-[14.5px] text-ink-muted leading-[1.68]">{t.services.briefDesc}</p>
           </div>
-          <div class="flex flex-wrap gap-2.5 shrink-0">
-            <a href="mailto:i@egleba.ru" class="glass-ruby inline-flex items-center gap-2 px-5 py-2.5 text-[14px] font-semibold">
-              <span>{t.services.ctaEmail}</span>
-            </a>
-            <a href="https://t.me/egleba" target="_blank" rel="noopener noreferrer" class="glass-pill inline-flex items-center gap-2 px-5 py-2.5 text-[14px] font-medium">
-              <span>{t.services.ctaTelegram}</span>
-            </a>
+
+          <div class="lg:col-span-7 cyan-visual-pane p-5 sm:p-7 flex items-center" data-louver-stage>
+            <GlassFlutes tone="blue" variant="showcase" />
+
+            <div class="cyan-panel w-full p-5 sm:p-6 space-y-4">
+              <div class="space-y-2.5 text-[14px]">
+                <div class="flex items-start gap-2.5 text-ink">
+                  <span class="w-2 h-2 rounded-full bg-open mt-2 shrink-0" aria-hidden="true"></span>
+                  <span class="leading-relaxed">
+                    <span class="rc-selected-text font-medium">{t.services.consultingOpen}<span class="rc-caret" aria-hidden="true"></span></span>
+                  </span>
+                </div>
+                <div class="flex items-start gap-2.5 text-ink-muted">
+                  <span class="w-2 h-2 rounded-full bg-closed mt-2 shrink-0" aria-hidden="true"></span>
+                  <span class="leading-relaxed">{t.services.employmentClosed}</span>
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center justify-end gap-2.5 pt-3 border-t border-border-glass">
+                <a href="https://t.me/egleba" target="_blank" rel="noopener noreferrer" class="glass-btn inline-flex items-center gap-2 px-4 py-2 text-[13.5px] font-medium">
+                  <span>{t.services.ctaTelegram}</span>
+                </a>
+                <a href="mailto:i@egleba.ru" class="rc-cta-primary inline-flex items-center gap-2 px-4 py-2 text-[13.5px] font-semibold">
+                  <span>{t.services.ctaEmail}</span>
+                </a>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 02 // Upstream Record -->
-    <section id="contributions" class="py-12 px-5 sm:px-8">
-      <div class="max-w-5xl mx-auto">
+    <!-- Upstream Contributions -->
+    <section id="contributions" class="py-14" data-reveal>
+      <div class="page-container">
         <div class="mb-8">
-          <div class="font-mono text-[11.5px] uppercase tracking-[0.16em] text-primary mb-2">{t.sections.contributions}</div>
           <h2 class="text-[clamp(1.7rem,3.2vw,2.25rem)] font-bold tracking-[-0.02em] text-ink">{t.contributions.label}</h2>
           <p class="text-[15px] text-ink-muted mt-1.5 max-w-3xl">{t.contributions.subtitle}</p>
         </div>
@@ -194,7 +248,7 @@ const serviceIcons: Record<ServiceKey, string> = {
                   <a href={link.url} target="_blank" rel="noopener noreferrer" class="glass-chip font-mono text-[12px]">
                     <span>{link.label}</span>
                     {link.badge && (
-                      <span class="px-1.5 py-0.5 rounded-full text-[10px] font-sans font-semibold bg-tint text-tint-ink">
+                      <span class="px-1.5 py-0.5 rounded-[6px] text-[10px] font-sans font-semibold bg-tint text-tint-ink">
                         {link.badge}
                       </span>
                     )}
@@ -208,73 +262,162 @@ const serviceIcons: Record<ServiceKey, string> = {
       </div>
     </section>
 
-    <!-- 03 // Analyst Profile -->
-    <section id="about" class="py-12 px-5 sm:px-8">
-      <div class="max-w-5xl mx-auto">
-        <div class="font-mono text-[11.5px] uppercase tracking-[0.16em] text-primary mb-2">{t.sections.about}</div>
-        <h2 class="text-[clamp(1.7rem,3.2vw,2.25rem)] font-bold tracking-[-0.02em] text-ink mb-7">{t.about.label}</h2>
-        <div class="grid lg:grid-cols-5 gap-5">
-          <div class="lg:col-span-3 glass-card p-6 sm:p-7 space-y-4 text-[15.5px] text-ink-muted leading-[1.75]">
-            <p>{t.about.p1}</p>
-            <p>{t.about.p2}</p>
-            <p>{t.about.p3}</p>
-          </div>
-          <div class="lg:col-span-2 space-y-4">
-            <div class="glass-card p-6">
-              <div class="text-[11.5px] font-mono font-semibold uppercase tracking-[0.14em] text-primary mb-2.5">
-                {t.about.philosophyLabel}
-              </div>
-              <p class="text-[14px] text-ink-muted leading-[1.7]">{t.about.philosophy}</p>
+    <!-- How I Work — Interactive Raycast click-to-preview showcase (lit clickable sentences + color-synced Liquid Glass preview) -->
+    <section class="py-16" data-reveal data-focus-showcase>
+      <div class="page-container">
+        <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          <div class="lg:col-span-6 space-y-6">
+            <div class="space-y-2.5">
+              <div class="font-mono text-[12px] uppercase tracking-[0.14em] text-primary">{t.focus.eyebrow}</div>
+              <h2 class="text-[clamp(1.65rem,3vw,2.15rem)] font-bold tracking-[-0.025em] text-ink leading-[1.2]">
+                {t.focus.headline}
+              </h2>
             </div>
-            <div class="glass-card p-6">
-              <div class="text-[11.5px] font-mono font-semibold uppercase tracking-[0.14em] text-primary mb-3">
-                {t.about.focusLabel}
+
+            <!-- Interactive clickable manifesto paragraph (click any sentence to switch preview) -->
+            <p class="text-[clamp(1.32rem,2.4vw,1.82rem)] font-semibold tracking-[-0.022em] leading-[1.42]">
+              {t.focus.steps.map((step, idx) => (
+                <>
+                  <button
+                    type="button"
+                    data-focus-trigger={idx}
+                    data-tone={step.tone}
+                    aria-pressed={idx === 0 ? 'true' : 'false'}
+                    class={`focus-sentence ${idx === 0 ? 'is-active' : ''}`}
+                  >
+                    {step.sentence}
+                  </button>
+                  {idx < t.focus.steps.length - 1 && ' '}
+                </>
+              ))}
+            </p>
+
+            <!-- Active step badge + caption (mirrors Raycast bottom-left feature callout) -->
+            <div class="pt-2 min-h-[5.75rem]">
+              {t.focus.steps.map((step, idx) => (
+                <div data-focus-caption={idx} class={`focus-caption-block space-y-2.5 ${idx === 0 ? 'is-active' : ''}`}>
+                  <span class="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-[11px] border border-border-glass bg-surface-solid/85 text-[13px] font-semibold text-ink shadow-sm">
+                    <span
+                      class={`metal-icon metal-icon-sm ${focusToneClasses[step.tone].icon}`}
+                      aria-hidden="true"
+                      set:html={focusIcons[step.id]}
+                    />
+                    <span>{step.badge}</span>
+                  </span>
+                  <p class="text-[14.5px] text-ink-muted leading-[1.65] max-w-lg">{step.caption}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 space-y-3.5">
+            <div class="crimson-peek focus-stage p-5 sm:p-7" data-focus-stage data-active-tone={t.focus.steps[0].tone} data-louver-stage>
+              <GlassFlutes tone="red" variant="peek" class="focus-flute-layer focus-flute-red" />
+              <GlassFlutes tone="blue" variant="peek" class="focus-flute-layer focus-flute-blue" />
+              <GlassFlutes tone="emerald" variant="peek" class="focus-flute-layer focus-flute-emerald" />
+              <GlassFlutes tone="violet" variant="peek" class="focus-flute-layer focus-flute-violet" />
+
+              <div class="relative z-10 glass-card glass-card-elevated p-5 sm:p-6 sm:ml-6">
+                {t.focus.steps.map((step, idx) => {
+                  const tone = focusToneClasses[step.tone];
+                  return (
+                    <div data-focus-panel={idx} class={`focus-panel ${idx === 0 ? 'is-active' : ''}`}>
+                      <div class="flex items-center justify-between gap-3 pb-3.5 mb-3.5 border-b border-border-glass font-mono text-[12px]">
+                        <span class="inline-flex items-center gap-2.5 text-ink font-medium truncate">
+                          <span
+                            class={`metal-icon metal-icon-sm ${tone.icon}`}
+                            aria-hidden="true"
+                            set:html={focusIcons[step.id]}
+                          />
+                          <span class="truncate">{step.panelTitle}</span>
+                        </span>
+                        <span class={`text-[11px] font-semibold uppercase tracking-wider shrink-0 ${tone.meta}`}>
+                          {step.panelMeta}
+                        </span>
+                      </div>
+
+                      <ul class="space-y-2">
+                        {step.rows.map((row, rowIdx) => (
+                          <li
+                            class={`flex items-center justify-between gap-3 px-3 py-2.5 rounded-[11px] border transition-colors ${
+                              rowIdx === 0 ? tone.row : 'bg-canvas/45 border-border-glass'
+                            }`}
+                          >
+                            <div class="min-w-0">
+                              <div class={`text-[13.5px] font-semibold truncate ${rowIdx === 0 ? 'text-ink' : 'text-ink/90'}`}>
+                                {row.label}
+                              </div>
+                              <div class="text-[12px] text-ink-muted truncate mt-0.5">{row.detail}</div>
+                            </div>
+                            <span
+                              class={`font-mono text-[11px] px-2 py-0.5 rounded-[7px] shrink-0 ${
+                                rowIdx === 0 ? tone.pill : 'bg-surface-solid/75 text-ink-muted border border-border-glass'
+                              }`}
+                            >
+                              {row.state}
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  );
+                })}
               </div>
-              <ul class="space-y-2.5 text-[14px] text-ink-muted">
-                {t.about.focusItems.map((item) => (
-                  <li class="flex items-start gap-2.5">
-                    <span class="w-1.5 h-1.5 rounded-full bg-primary mt-2 shrink-0" aria-hidden="true"></span>
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
+            </div>
+
+            <!-- Auto-cycling Raycast countdown progress rail under the preview -->
+            <div class="grid grid-cols-4 gap-2 px-1" role="tablist" aria-label={t.focus.eyebrow}>
+              {t.focus.steps.map((step, idx) => (
+                <button
+                  type="button"
+                  role="tab"
+                  data-focus-trigger={idx}
+                  data-tone={step.tone}
+                  aria-selected={idx === 0 ? 'true' : 'false'}
+                  aria-label={step.badge}
+                  class={`focus-progress-btn w-full ${idx === 0 ? 'is-active' : ''}`}
+                >
+                  <span class="focus-progress-fill" aria-hidden="true"></span>
+                </button>
+              ))}
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 04 // Service Record -->
-    <section id="experience" class="py-12 px-5 sm:px-8">
-      <div class="max-w-5xl mx-auto">
+    <!-- Experience — Full-width container alignment matching Services, Contributions & Projects -->
+    <section id="experience" class="py-14" data-reveal>
+      <div class="page-container">
         <div class="mb-8">
-          <div class="font-mono text-[11.5px] uppercase tracking-[0.16em] text-primary mb-2">{t.sections.experience}</div>
           <h2 class="text-[clamp(1.7rem,3.2vw,2.25rem)] font-bold tracking-[-0.02em] text-ink">{t.experience.label}</h2>
-          <p class="text-[15px] text-ink-muted mt-1.5">{t.experience.subtitle}</p>
+          <p class="text-[15.5px] text-ink-muted mt-1.5">{t.experience.subtitle}</p>
         </div>
 
-        <ol class="relative border-l border-border-glass ml-2.5 space-y-5 max-w-3xl">
+        <ol class="relative border-l border-border-glass ml-2.5 space-y-5">
           {t.experience.items.map((item) => (
-            <li class="pl-7 relative">
-              <span class="absolute -left-[5.5px] top-7 w-2.5 h-2.5 rounded-full bg-primary ring-4 ring-canvas shadow-[0_0_10px_var(--gl-ruby)]" aria-hidden="true"></span>
-              <div class="glass-card glass-card-interactive p-6">
-                <span class="inline-block font-mono text-[11.5px] font-semibold px-3 py-0.5 rounded-full bg-tint text-tint-ink mb-2.5">
-                  {item.year}
-                </span>
-                <h3 class="text-[17.5px] font-semibold tracking-tight text-ink leading-snug">{item.title}</h3>
-                {item.company && <div class="text-[13.5px] font-medium text-primary mt-0.5 mb-2">{item.company}</div>}
-                <p class="text-[14.5px] text-ink-muted leading-[1.68]">{item.desc}</p>
-                <div class="flex flex-wrap gap-1.5 mt-3.5">
+            <li class="pl-7 sm:pl-8 relative">
+              <span class="absolute -left-[5.5px] top-8 w-2.5 h-2.5 rounded-full bg-primary ring-4 ring-canvas shadow-[0_0_10px_var(--red)]" aria-hidden="true"></span>
+              <div class="glass-card glass-card-interactive p-6 sm:p-7">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                  <span class="inline-block font-mono text-[12px] font-semibold px-3 py-1 rounded-[8px] bg-tint text-tint-ink">
+                    {item.year}
+                  </span>
+                  {item.company && <span class="text-[14px] sm:text-[15px] font-medium text-primary">{item.company}</span>}
+                </div>
+                <h3 class="text-[19px] sm:text-[21px] font-semibold tracking-tight text-ink leading-snug mb-2">{item.title}</h3>
+                <p class="text-[15.5px] text-ink-muted leading-[1.72]">{item.desc}</p>
+                <div class="flex flex-wrap gap-2 mt-4">
                   {item.tags.map((tag) => (
-                    <span class="px-2.5 py-0.5 rounded-full text-[11.5px] font-mono bg-tint/60 text-ink-muted border border-border-glass">
+                    <span class="px-3 py-1 rounded-[8px] text-[12px] font-mono bg-tint/60 text-ink-muted border border-border-glass">
                       {tag}
                     </span>
                   ))}
                 </div>
                 {item.link && (
-                  <a href={item.link} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-[13.5px] font-medium text-primary hover:underline mt-3">
+                  <a href={item.link} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-[14.5px] font-medium text-primary hover:underline mt-3.5">
                     <span>{item.linkText || 'Link'}</span>
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10"/></svg>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10"/></svg>
                   </a>
                 )}
               </div>
@@ -284,22 +427,26 @@ const serviceIcons: Record<ServiceKey, string> = {
       </div>
     </section>
 
-    <!-- 05 // Public Repositories -->
-    <section id="projects" class="py-12 px-5 sm:px-8">
-      <div class="max-w-5xl mx-auto">
+    <!-- Projects -->
+    <section id="projects" class="py-14" data-reveal>
+      <div class="page-container">
         <div class="mb-8">
-          <div class="font-mono text-[11.5px] uppercase tracking-[0.16em] text-primary mb-2">{t.sections.projects}</div>
           <h2 class="text-[clamp(1.7rem,3.2vw,2.25rem)] font-bold tracking-[-0.02em] text-ink">{t.projects.label}</h2>
           <p class="text-[15px] text-ink-muted mt-1.5">{t.projects.subtitle}</p>
         </div>
 
         <div class="grid md:grid-cols-2 gap-4">
           {repos.map((repo) => (
-            <article class="glass-card glass-card-interactive p-6 flex flex-col">
+            <a
+              href={repo.html_url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group glass-card glass-card-interactive p-6 flex flex-col"
+            >
               <div class="flex items-start justify-between gap-3 mb-2">
-                <h3 class="text-[16px] font-mono font-semibold text-primary truncate">{repo.name}</h3>
+                <h3 class="text-[16px] font-mono font-semibold text-primary group-hover:underline truncate">{repo.name}</h3>
                 {repo.language && (
-                  <span class="px-2.5 py-0.5 rounded-full text-[11.5px] font-mono bg-tint text-tint-ink shrink-0">
+                  <span class="px-2.5 py-0.5 rounded-[7px] text-[11.5px] font-mono bg-tint text-tint-ink shrink-0">
                     {repo.language}
                   </span>
                 )}
@@ -321,86 +468,166 @@ const serviceIcons: Record<ServiceKey, string> = {
                   )}
                   <time datetime={repo.updated_at}>{formatDate(repo.updated_at)}</time>
                 </div>
-                <a href={repo.html_url} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-medium text-primary hover:underline">
+                <span class="inline-flex items-center gap-1 font-medium text-primary">
                   <span>{t.projects.view}</span>
-                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10"/></svg>
-                </a>
+                  <svg class="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10"/></svg>
+                </span>
               </div>
-            </article>
+            </a>
           ))}
         </div>
       </div>
     </section>
 
-    <!-- 06 // Disciplines & Tooling -->
-    <section id="skills" class="py-12 px-5 sm:px-8">
-      <div class="max-w-5xl mx-auto">
-        <div class="mb-8">
-          <div class="font-mono text-[11.5px] uppercase tracking-[0.16em] text-primary mb-2">{t.sections.skills}</div>
-          <h2 class="text-[clamp(1.7rem,3.2vw,2.25rem)] font-bold tracking-[-0.02em] text-ink">{t.skills.label}</h2>
-          <p class="text-[15px] text-ink-muted mt-1.5">{t.skills.subtitle}</p>
+    <!-- Stack & Disciplines — Raycast-style vertical Liquid Glass card carousel -->
+    <section id="skills" class="py-14" data-reveal data-skills-carousel>
+      <div class="page-container">
+        <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+          <div>
+            <h2 class="text-[clamp(1.7rem,3.2vw,2.25rem)] font-bold tracking-[-0.02em] text-ink">{t.skills.label}</h2>
+            <p class="text-[15px] text-ink-muted mt-1.5">{t.skills.subtitle}</p>
+          </div>
+
+          <div class="hidden sm:flex items-center gap-2">
+            <button type="button" data-carousel-prev class="carousel-nav-btn" aria-label="Previous discipline">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+            </button>
+            <button type="button" data-carousel-next class="carousel-nav-btn" aria-label="Next discipline">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </button>
+          </div>
         </div>
 
-        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {skillGroups.map((group) => (
-            <div class="glass-card p-6">
-              <div class="flex items-center justify-between gap-2 mb-3.5">
-                <h3 class="text-[14.5px] font-semibold text-ink">{t.skills[group.key]}</h3>
-                <span class="font-mono text-[11px] text-primary">{group.code}</span>
-              </div>
-              <div class="flex flex-wrap gap-1.5">
-                {group.items.map((item) => (
-                  <span class="px-2.5 py-1 rounded-full text-[12px] bg-tint/55 text-ink border border-border-glass">
-                    {item}
+        <div class="skills-carousel" data-carousel-track tabindex="0" aria-label={t.skills.label}>
+          {skillGroups.map((group) => {
+            const accent = skillAccent[group.tone];
+            return (
+              <article class={`glass-card glass-card-interactive service-card-aura skill-card-${group.tone} skill-vertical-card p-6`}>
+                <SkillArt kind={group.key} />
+
+                <div class="flex items-center justify-between gap-3 mb-3.5">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <span
+                      class={`metal-icon ${accent.icon}`}
+                      aria-hidden="true"
+                      set:html={skillIcons[group.key]}
+                    />
+                    <h3 class="text-[16.5px] font-semibold tracking-tight text-ink truncate">
+                      {t.skills[group.key]}
+                    </h3>
+                  </div>
+                  <span class="w-8 h-8 rounded-[9px] border border-border-glass bg-surface-solid/55 inline-flex items-center justify-center font-mono text-[11px] text-ink-muted shrink-0">
+                    {group.code}
                   </span>
-                ))}
-              </div>
-            </div>
-          ))}
+                </div>
+
+                <p class="text-[13.5px] text-ink-muted leading-[1.6]">
+                  {t.skills.desc[group.key]}
+                </p>
+
+                <!-- Tactile Apple Liquid Glass 2x3 skill tile matrix -->
+                <div class="grid grid-cols-2 gap-2.5 mt-auto pt-6">
+                  {group.items.map((item) => (
+                    <div class="skill-glass-tile flex flex-col justify-between gap-2 min-h-[58px]">
+                      <span class={`w-1.5 h-1.5 rounded-full opacity-90 ${accent.dot}`} aria-hidden="true"></span>
+                      <span class="text-[12.5px] font-medium text-ink leading-snug">{item}</span>
+                    </div>
+                  ))}
+                </div>
+              </article>
+            );
+          })}
         </div>
-      </div>
-    </section>
 
-    <!-- 07 // Direct Channel -->
-    <section id="contact" class="py-12 px-5 sm:px-8">
-      <div class="max-w-5xl mx-auto">
-        <div class="glass-card p-8 sm:p-10 text-center">
-          <div class="font-mono text-[11.5px] uppercase tracking-[0.16em] text-primary mb-2">{t.sections.contact}</div>
-          <h2 class="text-[clamp(1.7rem,3.2vw,2.25rem)] font-bold tracking-[-0.02em] text-ink mb-3">{t.contact.label}</h2>
-          <p class="text-[15.5px] text-ink-muted leading-relaxed max-w-xl mx-auto mb-3">{t.contact.text}</p>
-          <p class="text-[12.5px] font-mono font-medium text-closed mb-7">{t.contact.closedNotice}</p>
-
-          <div class="flex flex-wrap justify-center gap-2.5">
-            {contactLinks.map((link) => (
-              <a
-                href={link.href}
-                target={link.href.startsWith('mailto:') ? undefined : '_blank'}
-                rel={link.href.startsWith('mailto:') ? undefined : 'noopener noreferrer'}
-                class={link.primary
-                  ? 'glass-ruby inline-flex items-center gap-2 px-5 py-2.5 text-[14px] font-semibold'
-                  : 'glass-pill inline-flex items-center gap-2 px-4 py-2.5 text-[14px] font-medium'}
-              >
-                <span set:html={link.svg} />
-                <span>{link.label}</span>
-              </a>
+        <div class="flex items-center justify-between gap-4 mt-5">
+          <div class="flex items-center gap-1.5" data-carousel-dots>
+            {skillGroups.map((group, idx) => (
+              <button
+                type="button"
+                data-carousel-dot={idx}
+                aria-label={t.skills[group.key]}
+                class={`carousel-dot ${idx === 0 ? 'is-active' : ''}`}
+              />
             ))}
-            <button
-              type="button"
-              data-share
-              data-copied={t.contact.copied}
-              class="glass-pill inline-flex items-center gap-2 px-4 py-2.5 text-[14px] font-medium text-ink-muted"
-            >
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
-              <span data-share-label>{t.contact.share}</span>
+          </div>
+
+          <div class="flex sm:hidden items-center gap-2">
+            <button type="button" data-carousel-prev class="carousel-nav-btn" aria-label="Previous discipline">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+            </button>
+            <button type="button" data-carousel-next class="carousel-nav-btn" aria-label="Next discipline">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
             </button>
           </div>
         </div>
       </div>
     </section>
+
+    <!-- Contact — Raycast "Stay in the loop." 2-card closing showcase over symmetric crimson flutes -->
+    <section id="contact" class="contact-stage py-16 sm:py-20" data-reveal data-louver-stage>
+      <GlassFlutes tone="red" variant="contact" />
+
+      <div class="page-container relative z-10">
+        <div class="flute-copy-contrast text-center max-w-xl mx-auto mb-10">
+          <h2 class="text-[clamp(1.7rem,3.2vw,2.25rem)] font-bold tracking-[-0.02em] text-ink mb-2">{t.contact.label}</h2>
+          <p class="text-[15.5px] leading-relaxed">{t.contact.text}</p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-4 max-w-3xl mx-auto mb-8">
+          <a href="mailto:i@egleba.ru" class="group glass-card glass-card-elevated glass-card-interactive p-6 flex flex-col justify-between gap-5">
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-3">
+                <span class="inline-flex items-center gap-2.5 text-[16px] font-semibold text-ink">
+                  <svg class="w-4 h-4 text-primary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                  <span>i@egleba.ru</span>
+                </span>
+                <span class="font-mono text-[12px] text-ink-muted">{t.contact.emailCardMeta}</span>
+              </div>
+              <p class="text-[14px] text-ink-muted leading-relaxed">{t.contact.emailCardDesc}</p>
+            </div>
+            <span class="inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-ink group-hover:text-primary transition-colors">
+              <span>{t.contact.emailCardCta}</span>
+              <svg class="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6"/></svg>
+            </span>
+          </a>
+
+          <a href="https://t.me/egleba" target="_blank" rel="noopener noreferrer" class="group glass-card glass-card-elevated glass-card-interactive p-6 flex flex-col justify-between gap-5">
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-3">
+                <span class="inline-flex items-center gap-2.5 text-[16px] font-semibold text-ink">
+                  <svg class="w-4 h-4 text-cyan" fill="currentColor" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+                  <span>Telegram</span>
+                </span>
+                <span class="font-mono text-[12px] text-ink-muted">{t.contact.tgCardMeta}</span>
+              </div>
+              <p class="text-[14px] text-ink-muted leading-relaxed">{t.contact.tgCardDesc}</p>
+            </div>
+            <span class="inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-ink group-hover:text-cyan transition-colors">
+              <span>{t.contact.tgCardCta}</span>
+              <svg class="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6"/></svg>
+            </span>
+          </a>
+        </div>
+
+        <div class="flute-copy-contrast flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[13px]">
+          {secondaryLinks.map((link) => (
+            <a href={link.href} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-ink transition-colors">
+              <span set:html={link.svg} />
+              <span>{link.label}</span>
+            </a>
+          ))}
+          <button type="button" data-share data-copied={t.contact.copied} class="inline-flex items-center gap-1.5 hover:text-ink transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
+            <span data-share-label>{t.contact.share}</span>
+          </button>
+        </div>
+        <p class="flute-copy-contrast text-center text-[12px] font-mono opacity-85 mt-4">{t.contact.closedNotice}</p>
+      </div>
+    </section>
   </main>
 
-  <footer class="py-7 px-5 sm:px-8 border-t border-border-glass text-center text-[12.5px] font-mono text-ink-muted no-print">
-    <p class="max-w-5xl mx-auto flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1">
+  <footer class="py-7 border-t border-border-glass text-center text-[12.5px] font-mono text-ink-muted no-print">
+    <p class="page-container flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1">
       <span>© 2026 Evgeniy Gleba</span>
       <span aria-hidden="true">·</span>
       <span>{t.footer}</span>
@@ -411,10 +638,11 @@ const serviceIcons: Record<ServiceKey, string> = {
     </p>
   </footer>
 
+  <!-- Back to top — bottom-right, dynamically inset outside container on wide viewports -->
   <button
     type="button"
     data-back-to-top
-    class="no-print fixed bottom-5 right-5 w-11 h-11 glass-ruby inline-flex items-center justify-center z-40"
+    class="no-print w-11 h-11 rc-cta-primary inline-flex items-center justify-center"
     aria-label="Back to top"
   >
     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 10l7-7m0 0l7 7m-7-7v18"/></svg>

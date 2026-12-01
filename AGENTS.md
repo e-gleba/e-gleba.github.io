@@ -18,21 +18,23 @@ Personal engineering dossier and independent advisory site for **Evgeniy Gleba**
 
 ## 2. Visual Direction, References & Inspiration
 
-**Theme**: **Apple Liquid Glass (Ruby / Redstone Edition)** — NOT Material Design, NOT Raycast flat cards, NOT purple/violet gradients.
+**Theme**: **Raycast-Inspired Obsidian & Porcelain Liquid Glass** (Dark Obsidian `#070709` + Light Porcelain `#fafafa` with Crimson `#c8122e` / `#ff4d5e` primary hero identity, Electric Blue `#0284c7` / `#38bdf8` engagement showcase, and restrained internal glass auras in Ruby, Indigo-Violet, Sapphire-Blue, and Emerald-Green for Services & interactive How I Work cards).
 
 ### Primary References & Inspiration
-- **Apple Liquid Glass (macOS 26 Tahoe / iOS 26 / visionOS)** — floating capsule navigation bars, translucent refractive surfaces (`backdrop-filter: blur() saturate()`), optical top-edge specular Fresnel rim highlights, curved inner sheen gradients, generous continuous corners (`24px–28px` cards, full `9999px` capsule pills).
-- **Apple System Red & Ruby Optics** — clean white pearl (`#fbfbfc`) in light mode and smoked obsidian (`#070709`) in dark mode, illuminated by volumetric ruby-red (`#ff2d55`, `#ff3b30`, `#dc2626`) ambient light fields so frosted glass panels genuinely refract ruby warmth.
-- **Intelligence Dossier / Research Briefing Editorial Restraint** — high-signal typography, monospace coordinates & section indexing (`DOSSIER // E-GLEBA`, `53.90°N 27.56°E`, `01 // ...`–`07 // ...`), zero marketing fluff, verifiable primary-source links.
+- **`raycast.com` Hero & Motion Showcases** — wider scaled fixed floating translucent glass top bar (`.nav-container`, hero flutes bleed smoothly behind it) with crisp high-contrast primary button, unified symmetric fluted-glass SVG prisms (`src/components/GlassFlutes.astro` in Crimson, Electric Blue, Emerald, and Violet) with clipped optical sheen and pointer parallax, smooth internally shaded feature cards with matched cursor spotlight, a split electric cyan-blue engagement banner (`.cyan-showcase` / `.cyan-panel`), and an interactive click-to-preview "How I Work" showcase.
+- **Apple Liquid Glass Tactility & Restraint** — crisp `12px` button squircles, `16px` floating toolbar, `20px` cards, high-contrast machined primary CTAs (luminous silver-white on dark, deep obsidian on light) paired with clear refractive `.glass-btn` secondary controls.
+- **Fluid Vertical-Tab-Safe Insets** — unified `.page-container` / `.nav-container` gutter math (`clamp()` + `env(safe-area-inset-*)`) and `800px` desktop nav breakpoint so navigation and page sections remain flush even with 200–280px vertical browser tab sidebars.
 
 ### Visual Rules
-- **Color discipline**: Red / Ruby / Crimson accents only on neutral pearl-white or obsidian-black canvases. Never introduce purple, violet, neon pink, or rainbow gradients.
-- **Glass materiality**: Every surface uses semantic tokens from `src/styles/global.css` (`.glass-dock`, `.glass-card`, `.glass-ruby`, `.glass-pill`, `.glass-chip`) with crisp specular top rims and subtle caustic shadows.
+- **Color discipline**: Crimson / Ruby primary hero identity + restrained internal glass accents (Electric Blue, Emerald Green, Indigo-Violet) contained cleanly inside cards/flutes with zero external colored neon drop-shadows on the obsidian/porcelain canvas.
+- **Natural tone**: Keep Russian, English, and Chinese copy natural, direct, and engineering-focused — avoid military/bureaucratic clichés ("послужной список", "операционный статус", "прямой канал").
+- **Glass & Motion primitives**: Use semantic tokens from `src/styles/global.css` (`.page-container`, `.glass-dock`, `.glass-card`, `.rc-cta-primary`, `.glass-btn`, `.glass-chip`, `.flute-backdrop`, `.cyan-showcase`, `.cyan-panel`, `.crimson-peek`, `[data-reveal]`) and always preserve `prefers-reduced-motion: reduce` fallbacks.
 - **Zero third-party visual bloat**: No icon CDNs (`simpleicons`), no third-party share widgets (`shareon`), no heavy client frameworks.
 - **Print purity**: `@media print` renders only `src/components/PrintResume.astro` on clean high-contrast white A4 with zero background ink or glass effects.
 
 ## 3. Architecture & File Map
 
+- `mise.toml` — Pins Node.js 24 for local development parity with GitHub Actions CI.
 - `astro.config.mjs` — Astro 7 static config, Tailwind CSS v4 (`@tailwindcss/vite`), self-hosted `Inter` + `JetBrains Mono` via Astro stable Fonts API (Latin + Cyrillic).
 - `src/styles/global.css` — Single source of truth for Apple Liquid Glass CSS custom properties (light & dark) and `@theme inline` tokens.
 - `src/layouts/Layout.astro` — HTML shell, JSON-LD `Person` schema, localized `<title>`/`<meta>`, theme persistence, native share/copy, print trigger, and `<details>` menu handlers.

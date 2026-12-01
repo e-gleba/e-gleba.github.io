@@ -54,7 +54,7 @@ const person = {
 <html lang={lang} class="antialiased" data-home={isHome ? 'true' : undefined}>
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
   <meta name="description" content={description} />
   <meta name="color-scheme" content="light dark" />
   <meta name="theme-color" content="#faf9fb" media="(prefers-color-scheme: light)" />
@@ -72,7 +72,7 @@ const person = {
 
   <script type="application/ld+json" set:html={JSON.stringify(person)} />
 
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='0%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23FF453A'/%3E%3Cstop offset='100%25' stop-color='%23C8102E'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Crect x='2' y='2' width='60' height='28' rx='16' fill='%23ffffff' opacity='.18'/%3E%3Cpath d='M43 20H24a6 6 0 0 0-6 6v12a6 6 0 0 0 6 6h19M18 32h21' stroke='%23ffffff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%238B1025'/%3E%3Cstop offset='50%25' stop-color='%23CF2947'/%3E%3Cstop offset='100%25' stop-color='%23640919'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)' stroke='%23FFD6DE' stroke-opacity='.45' stroke-width='1.5'/%3E%3Cpath d='M43 20H24a6 6 0 0 0-6 6v12a6 6 0 0 0 6 6h19M18 32h21' stroke='%23ffffff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
   <link rel="canonical" href={canonical} />
   <link rel="alternate" hreflang="en" href={`${site}/`} />
   <link rel="alternate" hreflang="ru" href={`${site}/ru/`} />
@@ -169,6 +169,202 @@ const person = {
         if (code) localStorage.setItem('language', code);
       });
     });
+
+    // Scroll-reveal sections smoothly (graceful fallback if IntersectionObserver absent)
+    const reveals = document.querySelectorAll('[data-reveal]');
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-revealed');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { rootMargin: '0px 0px -40px 0px', threshold: 0.06 }
+      );
+      reveals.forEach((el) => observer.observe(el));
+    } else {
+      reveals.forEach((el) => el.classList.add('is-revealed'));
+    }
+
+    // Raycast-style subtle cursor spotlight inside glass cards
+    document.querySelectorAll<HTMLElement>('.glass-card').forEach((card) => {
+      card.addEventListener('pointermove', (event) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${event.clientX - rect.left}px`);
+        card.style.setProperty('--my', `${event.clientY - rect.top}px`);
+      }, { passive: true });
+    });
+
+    // Interactive Raycast-style "How I Work" click + auto-cycling countdown showcase
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.querySelectorAll<HTMLElement>('[data-focus-showcase]').forEach((showcase) => {
+      const triggers = showcase.querySelectorAll<HTMLButtonElement>('[data-focus-trigger]');
+      const captions = showcase.querySelectorAll<HTMLElement>('[data-focus-caption]');
+      const panels = showcase.querySelectorAll<HTMLElement>('[data-focus-panel]');
+      const stage = showcase.querySelector<HTMLElement>('[data-focus-stage]');
+      const total = panels.length;
+      if (!total) return;
+
+      const DURATION = 5500;
+      showcase.style.setProperty('--focus-duration', `${DURATION}ms`);
+
+      let current = 0;
+      let timerId: number | null = null;
+      let startedAt = 0;
+      let remaining = DURATION;
+      let paused = false;
+      let inView = false;
+
+      const clearTimer = () => {
+        if (timerId !== null) {
+          window.clearTimeout(timerId);
+          timerId = null;
+        }
+      };
+
+      const scheduleNext = (delay: number) => {
+        clearTimer();
+        if (reducedMotion || paused || !inView) return;
+        startedAt = performance.now();
+        remaining = delay;
+        timerId = window.setTimeout(() => {
+          activate((current + 1) % total);
+        }, delay);
+      };
+
+      const activate = (idx: number) => {
+        current = idx;
+        const key = String(idx);
+        let tone = 'red';
+
+        triggers.forEach((btn) => {
+          const active = btn.getAttribute('data-focus-trigger') === key;
+          btn.classList.remove('is-active');
+          if (active) {
+            // Restart CSS progress-bar countdown cleanly on click or cycle
+            void btn.offsetWidth;
+            btn.classList.add('is-active');
+            if (btn.dataset.tone) tone = btn.dataset.tone;
+          }
+          if (btn.hasAttribute('aria-pressed')) btn.setAttribute('aria-pressed', String(active));
+          if (btn.hasAttribute('aria-selected')) btn.setAttribute('aria-selected', String(active));
+        });
+
+        captions.forEach((el) => el.classList.toggle('is-active', el.getAttribute('data-focus-caption') === key));
+        panels.forEach((el) => el.classList.toggle('is-active', el.getAttribute('data-focus-panel') === key));
+        if (stage) stage.setAttribute('data-active-tone', tone);
+
+        remaining = DURATION;
+        scheduleNext(DURATION);
+      };
+
+      const setPaused = (nextPaused: boolean) => {
+        if (paused === nextPaused) return;
+        paused = nextPaused;
+        showcase.classList.toggle('is-paused', paused);
+        if (paused) {
+          if (timerId !== null) {
+            remaining = Math.max(200, remaining - (performance.now() - startedAt));
+            clearTimer();
+          }
+        } else {
+          scheduleNext(remaining);
+        }
+      };
+
+      triggers.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.getAttribute('data-focus-trigger'));
+          if (!Number.isNaN(idx)) {
+            paused = false;
+            inView = true;
+            showcase.classList.remove('is-paused');
+            activate(idx);
+          }
+        });
+      });
+
+      if (stage) {
+        stage.addEventListener('pointerenter', () => setPaused(true));
+        stage.addEventListener('pointerleave', () => setPaused(false));
+      }
+
+      if (!reducedMotion && 'IntersectionObserver' in window) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              inView = entry.isIntersecting;
+              showcase.classList.toggle('is-paused', !inView || paused);
+              if (inView && !paused) {
+                activate(current);
+              } else {
+                clearTimer();
+              }
+            });
+          },
+          { threshold: 0.25 }
+        );
+        io.observe(showcase);
+      }
+    });
+
+    // Raycast-style vertical Liquid Glass skills carousel controls
+    document.querySelectorAll<HTMLElement>('[data-skills-carousel]').forEach((root) => {
+      const track = root.querySelector<HTMLElement>('[data-carousel-track]');
+      const prevBtns = root.querySelectorAll<HTMLButtonElement>('[data-carousel-prev]');
+      const nextBtns = root.querySelectorAll<HTMLButtonElement>('[data-carousel-next]');
+      const dots = root.querySelectorAll<HTMLButtonElement>('[data-carousel-dot]');
+      if (!track) return;
+
+      const stepSize = () => {
+        const firstCard = track.querySelector<HTMLElement>('.skill-vertical-card');
+        return firstCard ? firstCard.offsetWidth + 16 : 352;
+      };
+
+      const sync = () => {
+        const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth - 2);
+        const atStart = track.scrollLeft <= 2;
+        const atEnd = track.scrollLeft >= maxScroll;
+        prevBtns.forEach((b) => { b.disabled = atStart; });
+        nextBtns.forEach((b) => { b.disabled = atEnd; });
+
+        const idx = Math.min(dots.length - 1, Math.max(0, Math.round(track.scrollLeft / stepSize())));
+        dots.forEach((d, i) => d.classList.toggle('is-active', i === idx));
+      };
+
+      prevBtns.forEach((b) => b.addEventListener('click', () => track.scrollBy({ left: -stepSize(), behavior: 'smooth' })));
+      nextBtns.forEach((b) => b.addEventListener('click', () => track.scrollBy({ left: stepSize(), behavior: 'smooth' })));
+      dots.forEach((d, i) => d.addEventListener('click', () => track.scrollTo({ left: i * stepSize(), behavior: 'smooth' })));
+      track.addEventListener('scroll', sync, { passive: true });
+      window.addEventListener('resize', sync, { passive: true });
+      sync();
+    });
+
+    // Gentle pointer parallax on symmetric fluted-glass prism stages
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.querySelectorAll<HTMLElement>('[data-louver-stage]').forEach((stage) => {
+        const flutes = stage.querySelectorAll<SVGSVGElement>('.flute-svg');
+        if (!flutes.length) return;
+        stage.addEventListener('pointermove', (event) => {
+          const rect = stage.getBoundingClientRect();
+          const px = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
+          const py = ((event.clientY - rect.top) / rect.height - 0.5) * 2;
+          flutes.forEach((flute) => {
+            flute.style.setProperty('--px', px.toFixed(3));
+            flute.style.setProperty('--py', py.toFixed(3));
+          });
+        }, { passive: true });
+        stage.addEventListener('pointerleave', () => {
+          flutes.forEach((flute) => {
+            flute.style.setProperty('--px', '0');
+            flute.style.setProperty('--py', '0');
+          });
+        }, { passive: true });
+      });
+    }
   </script>
 </body>
 </html>
