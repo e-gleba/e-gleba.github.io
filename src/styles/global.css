@@ -83,6 +83,14 @@
   --flute-violet-deep: #5b21b6;
   --flute-violet-cool: #24104a;
   --flute-violet-glow: #8b5cf6;
+
+  --flute-silver-edge: #ffffff;
+  --flute-silver-rim: #f4f4f5;
+  --flute-silver-peak: #e4e4e7;
+  --flute-silver-mid: #d4d4d8;
+  --flute-silver-deep: #a1a1aa;
+  --flute-silver-cool: #71717a;
+  --flute-silver-glow: #a1a1aa;
 }
 
 .dark {
@@ -153,6 +161,14 @@
   --flute-violet-deep: #32126e;
   --flute-violet-cool: #0e1030;
   --flute-violet-glow: #8b5cf6;
+
+  --flute-silver-edge: #d4d4d8;
+  --flute-silver-rim: #52525b;
+  --flute-silver-peak: #2c2c33;
+  --flute-silver-mid: #1c1c22;
+  --flute-silver-deep: #111116;
+  --flute-silver-cool: #08080b;
+  --flute-silver-glow: #3f3f46;
 }
 
 @theme inline {
@@ -279,6 +295,16 @@ section[id] {
   --flute-glow: var(--flute-violet-glow);
 }
 
+.flute-tone-silver {
+  --flute-edge: var(--flute-silver-edge);
+  --flute-rim: var(--flute-silver-rim);
+  --flute-peak: var(--flute-silver-peak);
+  --flute-mid: var(--flute-silver-mid);
+  --flute-deep: var(--flute-silver-deep);
+  --flute-cool: var(--flute-silver-cool);
+  --flute-glow: var(--flute-silver-glow);
+}
+
 .flute-svg {
   width: 100%;
   height: 100%;
@@ -322,6 +348,16 @@ section[id] {
   animation: fluteSheenReverse 8.8s ease-in-out infinite;
 }
 
+.flute-sheen-tall {
+  will-change: transform;
+  animation: fluteSheenTall 11s ease-in-out infinite;
+}
+
+.flute-sheen-tall-2 {
+  will-change: transform;
+  animation: fluteSheenTallReverse 14.5s ease-in-out infinite;
+}
+
 @keyframes fluteFanDrift {
   0%   { transform: translateY(-20px); }
   100% { transform: translateY(20px); }
@@ -347,6 +383,18 @@ section[id] {
   0%   { transform: translateY(360px); }
   50%  { transform: translateY(-360px); }
   100% { transform: translateY(360px); }
+}
+
+@keyframes fluteSheenTall {
+  0%   { transform: translateY(-1050px); }
+  50%  { transform: translateY(1050px); }
+  100% { transform: translateY(-1050px); }
+}
+
+@keyframes fluteSheenTallReverse {
+  0%   { transform: translateY(980px); }
+  50%  { transform: translateY(-980px); }
+  100% { transform: translateY(980px); }
 }
 
 /* Subtle architectural frosted-glass grain (matches Raycast's tactile optical finish) */
@@ -392,13 +440,85 @@ section[id] {
   opacity: 0.92;
 }
 
-.flute-variant-contact {
-  opacity: 0.36;
-  mask-image: radial-gradient(64% 60% at 50% 52%, #000 26%, transparent 92%);
-  -webkit-mask-image: radial-gradient(64% 60% at 50% 52%, #000 26%, transparent 92%);
+/* Raycast crimson footer horizon — smooth tapered wave fading cleanly out of dark with zero top clip */
+.flute-variant-footer {
+  top: 0;
+  bottom: auto;
+  height: 28rem;
+  opacity: 0.58;
+  mask-image: linear-gradient(180deg, transparent 0%, transparent 6%, #000 32%, #000 80%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, transparent 6%, #000 32%, #000 80%, transparent 100%);
 }
-.dark .flute-variant-contact {
-  opacity: 0.82;
+.dark .flute-variant-footer {
+  opacity: 0.96;
+}
+
+.footer-horizon {
+  height: clamp(7.5rem, 12vw, 10.5rem);
+  pointer-events: none;
+}
+
+.site-footer {
+  position: relative;
+  border-top: none;
+  background: linear-gradient(
+    180deg,
+    rgba(250, 250, 250, 0.72) 0%,
+    rgba(250, 250, 250, 0.94) 52%,
+    var(--bg) 100%
+  );
+  backdrop-filter: blur(44px) saturate(165%);
+  -webkit-backdrop-filter: blur(44px) saturate(165%);
+}
+
+/* Soft tapered specular hairline across the footer edge (not a strict edge-to-edge box line) */
+.site-footer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(17, 17, 20, 0.12) 18%,
+    rgba(200, 18, 46, 0.28) 50%,
+    rgba(17, 17, 20, 0.12) 82%,
+    transparent 100%
+  );
+}
+
+.dark .site-footer {
+  background: linear-gradient(
+    180deg,
+    rgba(7, 7, 9, 0.58) 0%,
+    rgba(7, 7, 9, 0.90) 50%,
+    var(--bg) 100%
+  );
+}
+
+.dark .site-footer::before {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.12) 16%,
+    rgba(255, 130, 148, 0.34) 50%,
+    rgba(255, 255, 255, 0.12) 84%,
+    transparent 100%
+  );
+}
+
+/* Crisp architectural charcoal-and-slate diagonal slat ("parquet") backdrop fading smoothly into dark at both top and bottom */
+.flute-variant-experience {
+  inset: 0;
+  opacity: 0.42;
+  mask-image: linear-gradient(180deg, transparent 0%, #000 14%, #000 82%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 14%, #000 82%, transparent 100%);
+}
+.dark .flute-variant-experience {
+  opacity: 0.88;
 }
 
 /* Hero stage starts at y=0 behind fixed glass navbar — zero horizontal top cut */
@@ -986,6 +1106,20 @@ section[id] {
   width: 100%;
   height: 100%;
   display: block;
+  will-change: transform;
+  animation: skillArtFloat 11s ease-in-out infinite alternate;
+}
+
+.skill-vertical-card:nth-child(2) .skill-art-svg { animation-delay: -2.2s; animation-duration: 12.5s; }
+.skill-vertical-card:nth-child(3) .skill-art-svg { animation-delay: -4.4s; animation-duration: 10.5s; }
+.skill-vertical-card:nth-child(4) .skill-art-svg { animation-delay: -6.1s; animation-duration: 13s; }
+.skill-vertical-card:nth-child(5) .skill-art-svg { animation-delay: -3.5s; animation-duration: 11.5s; }
+.skill-vertical-card:nth-child(6) .skill-art-svg { animation-delay: -7.8s; animation-duration: 12s; }
+
+@keyframes skillArtFloat {
+  0%   { transform: translate3d(-4px, 5px, 0) rotate(-1.4deg) scale(0.99); }
+  50%  { transform: translate3d(5px, -6px, 0) rotate(1.1deg) scale(1.015); }
+  100% { transform: translate3d(-2px, -3px, 0) rotate(1.8deg) scale(1); }
 }
 
 /* 6 richer, joyful dual-tone internal glass palettes exclusively for Stack & Disciplines cards */
@@ -1122,6 +1256,17 @@ section[id] {
   border-color: rgba(255, 255, 255, 0.16);
 }
 
+a.skill-glass-tile:hover {
+  transform: translateY(-1.5px);
+  background: rgba(255, 255, 255, 0.88);
+  border-color: var(--card-aura-border-hover, var(--border-strong));
+}
+
+.dark a.skill-glass-tile:hover {
+  background: rgba(22, 22, 32, 0.80);
+  border-color: var(--card-aura-border-hover, rgba(255, 255, 255, 0.26));
+}
+
 .carousel-nav-btn {
   width: 2.5rem;
   height: 2.5rem;
@@ -1234,6 +1379,124 @@ details[data-menu][open] .menu-icon-close { display: block; }
   pointer-events: auto;
 }
 
+/* ===== AMBIENT PERIODIC SPECULAR GLASS SHINE (CYCLES AUTOMATICALLY, NOT ONLY ON HOVER) ===== */
+.glass-sheen-ambient {
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-sheen-ambient::after {
+  content: '';
+  position: absolute;
+  top: -15%;
+  bottom: -15%;
+  left: -65%;
+  width: 50%;
+  pointer-events: none;
+  z-index: 2;
+  background: linear-gradient(
+    112deg,
+    transparent 24%,
+    rgba(255, 255, 255, 0.16) 44%,
+    rgba(255, 255, 255, 0.38) 50%,
+    rgba(255, 255, 255, 0.16) 56%,
+    transparent 76%
+  );
+  transform: translate3d(-40%, 0, 0) skewX(-18deg);
+  will-change: transform, opacity;
+  animation: glassSheenSweep 7.8s cubic-bezier(0.22, 1, 0.36, 1) var(--sheen-delay, 0s) infinite;
+}
+
+.dark .glass-sheen-ambient::after {
+  background: linear-gradient(
+    112deg,
+    transparent 24%,
+    rgba(255, 255, 255, 0.04) 44%,
+    rgba(255, 255, 255, 0.13) 50%,
+    rgba(255, 255, 255, 0.04) 56%,
+    transparent 76%
+  );
+}
+
+@keyframes glassSheenSweep {
+  0%, 56% {
+    transform: translate3d(-40%, 0, 0) skewX(-18deg);
+    opacity: 0;
+  }
+  64% {
+    opacity: 1;
+  }
+  92% {
+    transform: translate3d(380%, 0, 0) skewX(-18deg);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(380%, 0, 0) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+/* ===== EXPERIENCE EDITORIAL TIMELINE ===== */
+@media (min-width: 768px) {
+  .experience-timeline::before {
+    content: '';
+    position: absolute;
+    top: 0.75rem;
+    bottom: 0.75rem;
+    left: 14.25rem;
+    width: 1px;
+    background: linear-gradient(
+      180deg,
+      transparent 0%,
+      var(--border-strong) 5%,
+      var(--border-strong) 93%,
+      transparent 100%
+    );
+    pointer-events: none;
+  }
+}
+
+.timeline-node {
+  width: 11px;
+  height: 11px;
+  border-radius: 9999px;
+  background: var(--red);
+  box-shadow: 0 0 0 4px var(--bg), 0 0 6px rgba(225, 29, 72, 0.28);
+  animation: timelineNodePulse 5s ease-in-out infinite;
+}
+
+.experience-row:nth-child(2n) .timeline-node { animation-delay: -1.6s; }
+.experience-row:nth-child(3n) .timeline-node { animation-delay: -3.2s; }
+
+@keyframes timelineNodePulse {
+  0%, 100% {
+    box-shadow: 0 0 0 4px var(--bg), 0 0 5px rgba(225, 29, 72, 0.22);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 0 4px var(--bg), 0 0 10px rgba(225, 29, 72, 0.42);
+    transform: scale(1.08);
+  }
+}
+
+.experience-year-text {
+  text-shadow: 0 1px 14px rgba(250, 250, 250, 0.96), 0 0 6px rgba(250, 250, 250, 0.90);
+}
+
+.dark .experience-year-text {
+  text-shadow: 0 2px 18px rgba(7, 7, 9, 0.96), 0 0 8px rgba(7, 7, 9, 0.90);
+}
+
+.experience-card {
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(28px) saturate(190%);
+  -webkit-backdrop-filter: blur(28px) saturate(190%);
+}
+
+.dark .experience-card {
+  background: rgba(12, 12, 17, 0.80);
+}
+
 /* ===== PRINT ===== */
 .print-only { display: none; }
 
@@ -1252,6 +1515,7 @@ details[data-menu][open] .menu-icon-close { display: block; }
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+  .glass-sheen-ambient::after { display: none !important; }
   [data-reveal] { opacity: 1 !important; transform: none !important; }
   html { scroll-behavior: auto; }
 }

@@ -1,7 +1,7 @@
 ---
 interface Props {
-  tone: 'red' | 'blue' | 'emerald' | 'violet';
-  variant: 'hero' | 'showcase' | 'peek' | 'contact';
+  tone: 'red' | 'blue' | 'emerald' | 'violet' | 'silver';
+  variant: 'hero' | 'showcase' | 'peek' | 'footer' | 'experience';
   class?: string;
 }
 
@@ -47,22 +47,38 @@ const peekBlades: Blade[] = [
   { cx: 136,  w: 32, h: 440, op: 0.50, pair: 2, dy: 12 },
 ];
 
-const contactBlades: Blade[] = [
-  { cx: -238, w: 22, h: 360, op: 0.32, pair: 3, dy: 18 },
-  { cx: -168, w: 52, h: 500, op: 0.66, pair: 2, dy: 8 },
-  { cx: -86,  w: 74, h: 620, op: 0.90, pair: 1, dy: 0 },
-  { cx: 0,    w: 86, h: 680, op: 0.98, pair: 0, dy: -6 },
-  { cx: 86,   w: 74, h: 620, op: 0.90, pair: 1, dy: 0 },
-  { cx: 168,  w: 52, h: 500, op: 0.66, pair: 2, dy: 8 },
-  { cx: 238,  w: 22, h: 360, op: 0.32, pair: 3, dy: 18 },
+const footerBlades: Blade[] = [
+  { cx: -215, w: 26, h: 340, op: 0.36, pair: 3, dy: 20 },
+  { cx: -148, w: 54, h: 450, op: 0.72, pair: 2, dy: 10 },
+  { cx: -76,  w: 74, h: 530, op: 0.94, pair: 1, dy: 2 },
+  { cx: 0,    w: 84, h: 580, op: 1.0,  pair: 0, dy: -4 },
+  { cx: 76,   w: 74, h: 530, op: 0.94, pair: 1, dy: 2 },
+  { cx: 148,  w: 54, h: 450, op: 0.72, pair: 2, dy: 10 },
+  { cx: 215,  w: 26, h: 340, op: 0.36, pair: 3, dy: 20 },
 ];
 
+const experienceBlades: Blade[] = Array.from({ length: 21 }, (_, i) => {
+  const offset = i - 10;
+  const dist = Math.abs(offset);
+  return {
+    cx: offset * 126,
+    w: 94,
+    h: 3600,
+    op: Math.max(0.72, 0.96 - dist * 0.022),
+    pair: dist % 5,
+    dy: 0,
+  };
+});
+
 const config = {
-  hero:     { vb: '0 0 1200 740', cx: 600, cy: 345, angle: -38, blades: heroBlades },
-  showcase: { vb: '0 0 760 440',  cx: 390, cy: 220, angle: -38, blades: showcaseBlades },
-  peek:     { vb: '0 0 540 460',  cx: 130, cy: 135, angle: 36,  blades: peekBlades },
-  contact:  { vb: '0 0 1100 560', cx: 550, cy: 295, angle: -38, blades: contactBlades },
+  hero:       { vb: '0 0 1200 740',  cx: 600, cy: 345, angle: -38, blades: heroBlades,       shape: 'spindle' as const },
+  showcase:   { vb: '0 0 760 440',   cx: 390, cy: 220, angle: -38, blades: showcaseBlades,   shape: 'spindle' as const },
+  peek:       { vb: '0 0 540 460',   cx: 130, cy: 135, angle: 36,  blades: peekBlades,       shape: 'spindle' as const },
+  footer:     { vb: '0 0 1440 500',  cx: 720, cy: 295, angle: -42, blades: footerBlades,     shape: 'spindle' as const },
+  experience: { vb: '0 0 1600 1800', cx: 800, cy: 900, angle: -40, blades: experienceBlades, shape: 'bar' as const },
 }[variant];
+
+const isFullBleed = config.shape === 'bar';
 
 const uid = `flute-${tone}-${variant}`;
 
@@ -76,9 +92,15 @@ function spindlePath(cx: number, w: number, h: number, dy: number): string {
   return `M ${cx} ${top} C ${cx + hw} ${cTop}, ${cx + hw} ${cBot}, ${cx} ${bot} C ${cx - hw} ${cBot}, ${cx - hw} ${cTop}, ${cx} ${top} Z`;
 }
 
+function fullBleedBarPath(cx: number, w: number, h: number): string {
+  const hw = w / 2;
+  const hh = h / 2;
+  return `M ${cx - hw} ${-hh} L ${cx + hw} ${-hh} L ${cx + hw} ${hh} L ${cx - hw} ${hh} Z`;
+}
+
 const paths = config.blades.map((b) => ({
   ...b,
-  d: spindlePath(b.cx, b.w, b.h, b.dy),
+  d: isFullBleed ? fullBleedBarPath(b.cx, b.w, b.h) : spindlePath(b.cx, b.w, b.h, b.dy),
 }));
 ---
 
@@ -86,40 +108,51 @@ const paths = config.blades.map((b) => ({
   <svg
     class="flute-svg"
     viewBox={config.vb}
-    preserveAspectRatio="xMidYMid slice"
+    preserveAspectRatio={variant === 'footer' ? 'xMidYMid meet' : 'xMidYMid slice'}
     fill="none"
     xmlns="http://www.w3.org/2000/svg"
   >
     <defs>
-      <!-- Sculpted 3D optical glass rib profile: sharp luminous rim -> vivid crest -> deep bevel shadow -->
-      <linearGradient id={`${uid}-grad`} x1="0%" y1="0%" x2="100%" y2="0%">
-        <stop offset="0%"   stop-color="var(--flute-edge)" stop-opacity="0" />
-        <stop offset="7%"   stop-color="var(--flute-rim)"  stop-opacity="0.92" />
-        <stop offset="25%"  stop-color="var(--flute-peak)" stop-opacity="1" />
-        <stop offset="56%"  stop-color="var(--flute-mid)"  stop-opacity="0.94" />
-        <stop offset="82%"  stop-color="var(--flute-deep)" stop-opacity="0.76" />
-        <stop offset="94%"  stop-color="var(--flute-cool)" stop-opacity="0.62" />
-        <stop offset="100%" stop-color="var(--flute-cool)" stop-opacity="0" />
-      </linearGradient>
+      {tone === 'silver' ? (
+        <linearGradient id={`${uid}-grad`} x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%"   stop-color="var(--flute-edge)" stop-opacity="0.78" />
+          <stop offset="3%"   stop-color="var(--flute-rim)"  stop-opacity="0.92" />
+          <stop offset="12%"  stop-color="var(--flute-peak)" stop-opacity="0.96" />
+          <stop offset="68%"  stop-color="var(--flute-mid)"  stop-opacity="0.94" />
+          <stop offset="94%"  stop-color="var(--flute-deep)" stop-opacity="0.92" />
+          <stop offset="100%" stop-color="var(--flute-cool)" stop-opacity="0.72" />
+        </linearGradient>
+      ) : (
+        <linearGradient id={`${uid}-grad`} x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%"   stop-color="var(--flute-edge)" stop-opacity="0" />
+          <stop offset="7%"   stop-color="var(--flute-rim)"  stop-opacity="0.92" />
+          <stop offset="25%"  stop-color="var(--flute-peak)" stop-opacity="1" />
+          <stop offset="56%"  stop-color="var(--flute-mid)"  stop-opacity="0.94" />
+          <stop offset="82%"  stop-color="var(--flute-deep)" stop-opacity="0.76" />
+          <stop offset="94%"  stop-color="var(--flute-cool)" stop-opacity="0.62" />
+          <stop offset="100%" stop-color="var(--flute-cool)" stop-opacity="0" />
+        </linearGradient>
+      )}
 
-      <!-- Traveling refractive optical sheen clipped strictly inside the blades -->
+      <!-- Strictly vertical 0->peak->0 traveling optical sheen (mathematically seamless — zero edge cut glitch) -->
       <linearGradient id={`${uid}-sheen`} x1="0%" y1="0%" x2="0%" y2="100%">
         <stop offset="0%"   stop-color="#ffffff" stop-opacity="0" />
-        <stop offset="28%"  stop-color="#ffffff" stop-opacity="0.06" />
-        <stop offset="50%"  stop-color="#ffffff" stop-opacity="0.40" />
-        <stop offset="72%"  stop-color="#ffffff" stop-opacity="0.06" />
+        <stop offset="24%"  stop-color="#ffffff" stop-opacity="0.05" />
+        <stop offset="50%"  stop-color="#ffffff" stop-opacity="0.34" />
+        <stop offset="76%"  stop-color="#ffffff" stop-opacity="0.05" />
         <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
       </linearGradient>
 
-      <!-- Secondary counter-phase soft caustic shimmer -->
-      <linearGradient id={`${uid}-caustic`} x1="0%" y1="0%" x2="100%" y2="100%">
+      <!-- Secondary counter-phase soft caustic shimmer (strictly vertical 0->peak->0 to prevent hard rect seams) -->
+      <linearGradient id={`${uid}-caustic`} x1="0%" y1="0%" x2="0%" y2="100%">
         <stop offset="0%"   stop-color="#ffffff" stop-opacity="0" />
-        <stop offset="45%"  stop-color="#ffffff" stop-opacity="0.16" />
-        <stop offset="55%"  stop-color="#ffffff" stop-opacity="0.22" />
+        <stop offset="30%"  stop-color="#ffffff" stop-opacity="0.04" />
+        <stop offset="50%"  stop-color="#ffffff" stop-opacity="0.20" />
+        <stop offset="70%"  stop-color="#ffffff" stop-opacity="0.04" />
         <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
       </linearGradient>
 
-      <!-- Longitudinal end-fade mask so spindle tips dissolve smoothly into the canvas -->
+      <!-- Longitudinal end-fade mask so spindle tips dissolve smoothly into darkness -->
       <linearGradient id={`${uid}-fade`} x1="0%" y1="0%" x2="0%" y2="100%">
         <stop offset="0%"   stop-color="#000000" />
         <stop offset="16%"  stop-color="#ffffff" />
@@ -138,17 +171,22 @@ const paths = config.blades.map((b) => ({
 
       <!-- Soft ambient volumetric glow behind the symmetric fan -->
       <radialGradient id={`${uid}-glow`} cx="50%" cy="46%" r="50%">
-        <stop offset="0%"   stop-color="var(--flute-glow)" stop-opacity="0.34" />
-        <stop offset="55%"  stop-color="var(--flute-glow)" stop-opacity="0.09" />
+        <stop offset="0%"   stop-color="var(--flute-glow)" stop-opacity="0.30" />
+        <stop offset="55%"  stop-color="var(--flute-glow)" stop-opacity="0.08" />
         <stop offset="100%" stop-color="var(--flute-glow)" stop-opacity="0" />
       </radialGradient>
     </defs>
 
-    <!-- Ambient volumetric glow -->
-    <ellipse cx={config.cx} cy={config.cy} rx="420" ry="260" fill={`url(#${uid}-glow)`} class="flute-glow-orb" />
+    <!-- Ambient volumetric glow (skipped on full-bleed metallic experience for razor-clean obsidian grooves) -->
+    {!isFullBleed && (
+      <ellipse cx={config.cx} cy={config.cy} rx="420" ry="260" fill={`url(#${uid}-glow)`} class="flute-glow-orb" />
+    )}
 
-    <!-- Geometrically locked symmetric fluted prism fan with gentle diagonal drift + optical light waves -->
-    <g transform={`translate(${config.cx} ${config.cy}) rotate(${config.angle})`} mask={`url(#${uid}-mask)`}>
+    <!-- Geometrically locked symmetric fluted prism fan with gentle diagonal drift + seamless optical light waves -->
+    <g
+      transform={`translate(${config.cx} ${config.cy}) rotate(${config.angle})`}
+      mask={isFullBleed ? undefined : `url(#${uid}-mask)`}
+    >
       <g class="flute-fan-drift">
         {paths.map((b) => (
           <g style={`opacity: ${b.op};`}>
@@ -156,8 +194,22 @@ const paths = config.blades.map((b) => ({
           </g>
         ))}
         <g clip-path={`url(#${uid}-clip)`}>
-          <rect x="-420" y="-210" width="840" height="420" fill={`url(#${uid}-sheen)`} class="flute-sheen-band" />
-          <rect x="-420" y="-170" width="840" height="340" fill={`url(#${uid}-caustic)`} class="flute-sheen-band-2" />
+          <rect
+            x={isFullBleed ? '-1600' : '-460'}
+            y={isFullBleed ? '-420' : '-220'}
+            width={isFullBleed ? '3200' : '920'}
+            height={isFullBleed ? '840' : '440'}
+            fill={`url(#${uid}-sheen)`}
+            class={isFullBleed ? 'flute-sheen-tall' : 'flute-sheen-band'}
+          />
+          <rect
+            x={isFullBleed ? '-1600' : '-460'}
+            y={isFullBleed ? '-340' : '-180'}
+            width={isFullBleed ? '3200' : '920'}
+            height={isFullBleed ? '680' : '360'}
+            fill={`url(#${uid}-caustic)`}
+            class={isFullBleed ? 'flute-sheen-tall-2' : 'flute-sheen-band-2'}
+          />
         </g>
       </g>
     </g>

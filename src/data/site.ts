@@ -90,11 +90,17 @@ export const contributions: ContributionEntry[] = [
   },
 ];
 
+export interface SkillItem {
+  label: string;
+  url?: string;
+  hint?: string;
+}
+
 export interface SkillGroup {
   key: SkillKey;
   code: string;
   tone: 'violet' | 'cyan' | 'emerald' | 'amber' | 'indigo' | 'ruby';
-  items: string[];
+  items: SkillItem[];
 }
 
 export const skillGroups: SkillGroup[] = [
@@ -102,37 +108,79 @@ export const skillGroups: SkillGroup[] = [
     key: 'leadership',
     code: '01',
     tone: 'violet',
-    items: ['Google Antigravity', 'OpenCode', 'R&D Organization', 'Godbolt / Dogbolt', 'clang-tidy', 'Neovim / CLion'],
+    items: [
+      { label: 'Antigravity · OpenCode', url: 'https://opencode.ai', hint: 'Multi-agent coding harnesses, custom subagents & slash commands' },
+      { label: 'MCP Server Stacks', url: 'https://modelcontextprotocol.io', hint: 'Wiring live docs, repo search, GitHub & external context via Model Context Protocol' },
+      { label: 'CodeRabbit · AI Review', url: 'https://www.coderabbit.ai', hint: 'Automated first-pass PR review tuned with repo rules & read-only subagents' },
+      { label: 'AGENTS.md & Guard Hooks', url: 'https://github.com/e-gleba/cmake_template', hint: 'Deterministic post-edit rule hooks, pinned skills & weak-model verification' },
+      { label: 'Docs · LaTeX · Graphs', url: 'https://www.latex-project.org', hint: 'Human-first READMEs, LaTeX papers & specs, Doxygen/clang-doc & auto-updated code graphs' },
+      { label: 'R&D Tech Leadership', hint: 'Turning ambiguous R&D prototypes into scoped milestones & shippable systems' },
+    ],
   },
   {
     key: 'systems',
     code: '02',
     tone: 'cyan',
-    items: ['CMake Build Tuning', 'CTest / doctest', 'CI/CD Pipelines', 'Clang / LLVM / Xcode', 'Linux · Win · macOS', 'iOS · Android NDK'],
+    items: [
+      { label: 'CMake Cross-Gen Presets', url: 'https://cmake.org/cmake/help/latest/manual/cmake-presets.7.html', hint: 'Target-based CMake 4+ presets across Ninja, Xcode, Visual Studio & Makefiles + CPack' },
+      { label: 'CPM · vcpkg · mise', url: 'https://mise.jdx.dev', hint: 'Pinned dependency manifests & reproducible toolchains with zero machine drift' },
+      { label: 'Cross-Compile & Docker', url: 'https://github.com/e-gleba/cmake_template', hint: 'Linux→Win llvm-mingw, Android NDK, Emscripten WASM, Docker & Ansible provisioning' },
+      { label: 'doctest · Sanitizers', url: 'https://github.com/doctest/doctest', hint: 'Cross-platform CTest suites, Android JNI harness, ASan/UBSan/TSan & Valgrind' },
+      { label: 'clang-tidy · pre-commit', url: 'https://clang.llvm.org/extra/clang-tidy/', hint: 'Automated clang-format, cmake-format, static analysis, Ruff & actionlint' },
+      { label: 'GitHub Actions · Renovate', url: 'https://docs.renovatebot.com', hint: 'Matrix CI, one-command releases & automated dependency updates' },
+    ],
   },
   {
     key: 'engine',
     code: '03',
     tone: 'emerald',
-    items: ['SDL3 (GPU · Input)', 'Wwise Live Switch', 'MT Hot-Reload', 'Tracy Profiler', 'OpenGL / GLSL', 'RenderDoc'],
+    items: [
+      { label: 'SDL3', url: 'https://github.com/libsdl-org/SDL', hint: 'Cross-platform windowing, GPU, input & audio layer — upstream PR contributor' },
+      { label: 'Wwise Live Hot-Reload', url: 'https://www.audiokinetic.com/en/products/wwise/', hint: 'Production audio integration with concurrent project switching & live reload' },
+      { label: 'Tracy Profiler', url: 'https://github.com/wolfpld/tracy', hint: 'Real-time nanosecond C++ & Lua frame, lock & memory profiling' },
+      { label: 'Perfetto', url: 'https://perfetto.dev', hint: 'System-wide performance tracing across Linux & Android devices' },
+      { label: 'RenderDoc', url: 'https://renderdoc.org', hint: 'Frame-level GPU pipeline inspection & shader debugging' },
+      { label: 'Taskflow · Concurrency', url: 'https://github.com/taskflow/taskflow', hint: 'Multithreaded job graphs, race-free hot-reload & headless crash/symbol pipelines' },
+    ],
   },
   {
     key: 'languages',
     code: '04',
     tone: 'amber',
-    items: ['C++20 / C++23', 'constexpr Math', 'Multithreading', 'C17 / C23', 'Python 3', 'Obj-C++ / P2900'],
+    items: [
+      { label: 'Boost-Style C++20/23', url: 'https://www.boost.org/doc/contributor-guide/design-guide/design-best-practices.html', hint: 'Boost-inspired library design: value semantics, RAII, zero-overhead abstractions & invariants' },
+      { label: 'Contracts (GSL / P2900)', url: 'https://github.com/microsoft/GSL', hint: 'Design by Contract — explicit preconditions, postconditions & boundary invariants' },
+      { label: 'constexpr / consteval', url: 'https://en.cppreference.com/w/cpp/language/constexpr', hint: 'Compile-time invariant verification & static computation before binaries ever run' },
+      { label: 'LLVM / Clang · Godbolt', url: 'https://godbolt.org', hint: 'Assembly, IR, codegen & ABI inspection via Compiler Explorer & LLVM' },
+      { label: 'C · Obj-C++ · JNI Interop', hint: 'Native FFI boundaries across C17/23, Apple SDKs, Linux CUPS/QEMU & Android NDK' },
+      { label: 'Python · Ruff Tooling', url: 'https://docs.astral.sh/ruff/', hint: 'Internal CLI tools, build helpers, telemetry parsers & reproducible automation' },
+    ],
   },
   {
     key: 'anticheat',
     code: '05',
     tone: 'indigo',
-    items: ['Anti-Cheat Diagnostics', 'Runtime Integrity', 'Ghidra / Rizin', 'GDB / LLDB', 'Memory & ABI', 'Mach-O / PE Hooks'],
+    items: [
+      { label: 'Ghidra · Rizin · r2', url: 'https://ghidra-sre.org', hint: 'Binary disassembly, CFG inspection & static RE across Ghidra, Rizin & radare2' },
+      { label: 'Dogbolt', url: 'https://dogbolt.org', hint: 'Decompiler Explorer — side-by-side binary decompiler comparison' },
+      { label: 'YARA Rules', url: 'https://github.com/VirusTotal/yara', hint: 'Binary signature authoring for cheat, tamper & artifact classification' },
+      { label: 'GDB · LLDB', url: 'https://lldb.llvm.org', hint: 'Live crash, register, memory & core-dump debugging across platforms' },
+      { label: 'Anti-Cheat & Integrity', hint: 'Tamper vector audits, runtime protection triage & false-positive root-causing' },
+      { label: 'ABI · Kernel & API Hooks', hint: 'Calling conventions, symbol tables, Win/Mach-O/ELF hooking & legacy format unpacking' },
+    ],
   },
   {
     key: 'osint',
     code: '06',
     tone: 'ruby',
-    items: ['Private Info Research', 'Public-Record Filings', 'Entity Mapping', 'Shodan / Nmap', 'OPSEC / YubiKey', 'Source-Backed Briefs'],
+    items: [
+      { label: 'Shodan', url: 'https://www.shodan.io', hint: 'Internet-wide asset, exposed service & infrastructure discovery' },
+      { label: 'DNS · ASN · CT Logs', url: 'https://crt.sh', hint: 'Certificate transparency, BGP/ASN & domain infrastructure pivoting' },
+      { label: 'Entity & Infra Graphs', hint: 'Link analysis connecting domains, hosting, organizations & technical trails' },
+      { label: 'Corporate & Policy Filings', hint: 'Beneficial ownership, regulatory, sanctions & public-record verification' },
+      { label: 'Footprint & Attribution', hint: 'Digital footprint audits, metadata correlation & source verification' },
+      { label: 'OPSEC & YubiKey', url: 'https://www.yubico.com', hint: 'Hardware-key authentication, strict compartmentalization & NDA-safe delivery' },
+    ],
   },
 ];
 

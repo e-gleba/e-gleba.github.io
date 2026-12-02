@@ -41,7 +41,7 @@ const t = languages[lang];
     <div class="grid grid-cols-2 gap-x-6 gap-y-1.5 text-[9.5pt]">
       {skillGroups.map((group) => (
         <div>
-          <strong>{languages.en.skills[group.key]}:</strong> {group.items.join(', ')}
+          <strong>{languages.en.skills[group.key]}:</strong> {group.items.map((item) => item.label).join(', ')}
         </div>
       ))}
     </div>
@@ -52,7 +52,7 @@ const t = languages[lang];
     <div class="space-y-2.5 text-[9.5pt]">
       {t.experience.items.map((item) => (
         <div class="flex gap-3">
-          <div class="shrink-0 w-20 text-right font-mono font-semibold text-slate-700">{item.year}</div>
+          <div class="shrink-0 w-28 text-right font-mono font-semibold text-slate-700 whitespace-nowrap">{item.year}</div>
           <div class="flex-1">
             <div class="font-bold text-slate-900">{item.title}</div>
             {item.company && <div class="text-slate-600 italic">{item.company}</div>}

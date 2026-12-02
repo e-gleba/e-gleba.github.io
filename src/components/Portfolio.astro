@@ -71,10 +71,10 @@ const focusIcons: Record<'scope' | 'tests' | 'infra' | 'ai', string> = {
 };
 
 const focusToneClasses = {
-  red:     { icon: 'metal-icon-ruby',    meta: 'text-primary', row: 'bg-tint border-primary/30',       pill: 'bg-primary/15 text-primary font-semibold' },
-  blue:    { icon: 'metal-icon-cyan',    meta: 'text-cyan',    row: 'bg-cyan/12 border-cyan/30',       pill: 'bg-cyan/20 text-cyan font-semibold' },
-  emerald: { icon: 'metal-icon-emerald', meta: 'text-emerald', row: 'bg-emerald/12 border-emerald/30', pill: 'bg-emerald/20 text-emerald font-semibold' },
-  violet:  { icon: 'metal-icon-violet',  meta: 'text-violet',  row: 'bg-violet/12 border-violet/30',   pill: 'bg-violet/20 text-violet font-semibold' },
+  red:     { icon: 'metal-icon-ruby',    meta: 'text-primary', row: 'bg-tint border-primary/30' },
+  blue:    { icon: 'metal-icon-cyan',    meta: 'text-cyan',    row: 'bg-cyan/12 border-cyan/30' },
+  emerald: { icon: 'metal-icon-emerald', meta: 'text-emerald', row: 'bg-emerald/12 border-emerald/30' },
+  violet:  { icon: 'metal-icon-violet',  meta: 'text-violet',  row: 'bg-violet/12 border-violet/30' },
 } as const;
 
 const skillIcons: Record<SkillKey, string> = {
@@ -94,8 +94,6 @@ const skillAccent = {
   amber:   { icon: 'metal-icon-amber',   dot: 'bg-amber' },
   indigo:  { icon: 'metal-icon-indigo',  dot: 'bg-indigo' },
 } as const;
-
-const secondaryLinks = contactLinks.filter((l) => !l.primary);
 ---
 
 <Layout lang={lang} isHome={isHome} title={t.meta.title} description={t.meta.description}>
@@ -139,15 +137,15 @@ const secondaryLinks = contactLinks.filter((l) => !l.primary);
         </div>
 
         <div class="anim-hero anim-delay-3 grid grid-cols-3 gap-3.5 text-left max-w-2xl mx-auto">
-          <div class="glass-card glass-card-elevated px-5 py-4">
+          <div class="glass-card glass-card-elevated glass-sheen-ambient px-5 py-4" style="--sheen-delay: 0s;">
             <div class="text-xl sm:text-2xl font-bold font-mono text-ink">3+</div>
             <div class="text-[12.5px] text-ink-muted mt-0.5">{t.metrics.years}</div>
           </div>
-          <div class="glass-card glass-card-elevated px-5 py-4">
+          <div class="glass-card glass-card-elevated glass-sheen-ambient px-5 py-4" style="--sheen-delay: 2.2s;">
             <div class="text-xl sm:text-2xl font-bold font-mono text-ink">5</div>
             <div class="text-[12.5px] text-ink-muted mt-0.5">{t.metrics.platforms}</div>
           </div>
-          <div class="glass-card glass-card-elevated px-5 py-4">
+          <div class="glass-card glass-card-elevated glass-sheen-ambient px-5 py-4" style="--sheen-delay: 4.4s;">
             <div class="text-xl sm:text-2xl font-bold font-mono text-primary">30+</div>
             <div class="text-[12.5px] text-ink-muted mt-0.5">{t.metrics.repos}</div>
           </div>
@@ -155,7 +153,7 @@ const secondaryLinks = contactLinks.filter((l) => !l.primary);
       </div>
     </section>
 
-    <!-- Services & Consulting — Interactive Raycast-style showcase cards -->
+    <!-- Services & Consulting — Clean, zero-overlap Raycast-style showcase cards -->
     <section id="services" class="py-14" data-reveal>
       <div class="page-container">
         <div class="mb-8">
@@ -164,8 +162,12 @@ const secondaryLinks = contactLinks.filter((l) => !l.primary);
         </div>
 
         <div class="grid md:grid-cols-2 gap-4 mb-5">
-          {serviceKeys.map((key) => (
-            <a href="#contact" class={`group glass-card glass-card-interactive ${serviceTones[key]} p-6 flex flex-col`}>
+          {serviceKeys.map((key, idx) => (
+            <a
+              href="#contact"
+              class={`group glass-card glass-card-interactive glass-sheen-ambient ${serviceTones[key]} p-6 flex flex-col`}
+              style={`--sheen-delay: ${(idx * 2.4).toFixed(1)}s;`}
+            >
               <div class="flex items-center justify-between gap-3 mb-4">
                 <div class="flex items-center gap-3 min-w-0">
                   <div class={`metal-icon ${serviceIconTones[key]}`} aria-hidden="true" set:html={serviceIcons[key]} />
@@ -195,7 +197,7 @@ const secondaryLinks = contactLinks.filter((l) => !l.primary);
           <div class="lg:col-span-7 cyan-visual-pane p-5 sm:p-7 flex items-center" data-louver-stage>
             <GlassFlutes tone="blue" variant="showcase" />
 
-            <div class="cyan-panel w-full p-5 sm:p-6 space-y-4">
+            <div class="cyan-panel glass-sheen-ambient w-full p-5 sm:p-6 space-y-4" style="--sheen-delay: 1.4s;">
               <div class="space-y-2.5 text-[14px]">
                 <div class="flex items-start gap-2.5 text-ink">
                   <span class="w-2 h-2 rounded-full bg-open mt-2 shrink-0" aria-hidden="true"></span>
@@ -322,8 +324,8 @@ const secondaryLinks = contactLinks.filter((l) => !l.primary);
                   const tone = focusToneClasses[step.tone];
                   return (
                     <div data-focus-panel={idx} class={`focus-panel ${idx === 0 ? 'is-active' : ''}`}>
-                      <div class="flex items-center justify-between gap-3 pb-3.5 mb-3.5 border-b border-border-glass font-mono text-[12px]">
-                        <span class="inline-flex items-center gap-2.5 text-ink font-medium truncate">
+                      <div class="flex items-center justify-between gap-3 pb-3.5 mb-3.5 border-b border-border-glass">
+                        <span class="inline-flex items-center gap-2.5 text-[13.5px] font-semibold text-ink truncate">
                           <span
                             class={`metal-icon metal-icon-sm ${tone.icon}`}
                             aria-hidden="true"
@@ -331,7 +333,7 @@ const secondaryLinks = contactLinks.filter((l) => !l.primary);
                           />
                           <span class="truncate">{step.panelTitle}</span>
                         </span>
-                        <span class={`text-[11px] font-semibold uppercase tracking-wider shrink-0 ${tone.meta}`}>
+                        <span class={`font-mono text-[11px] font-semibold uppercase tracking-wider shrink-0 ${tone.meta}`}>
                           {step.panelMeta}
                         </span>
                       </div>
@@ -339,23 +341,14 @@ const secondaryLinks = contactLinks.filter((l) => !l.primary);
                       <ul class="space-y-2">
                         {step.rows.map((row, rowIdx) => (
                           <li
-                            class={`flex items-center justify-between gap-3 px-3 py-2.5 rounded-[11px] border transition-colors ${
+                            class={`px-3.5 py-2.5 rounded-[11px] border transition-colors ${
                               rowIdx === 0 ? tone.row : 'bg-canvas/45 border-border-glass'
                             }`}
                           >
-                            <div class="min-w-0">
-                              <div class={`text-[13.5px] font-semibold truncate ${rowIdx === 0 ? 'text-ink' : 'text-ink/90'}`}>
-                                {row.label}
-                              </div>
-                              <div class="text-[12px] text-ink-muted truncate mt-0.5">{row.detail}</div>
+                            <div class={`text-[13.5px] font-semibold leading-snug ${rowIdx === 0 ? 'text-ink' : 'text-ink/90'}`}>
+                              {row.label}
                             </div>
-                            <span
-                              class={`font-mono text-[11px] px-2 py-0.5 rounded-[7px] shrink-0 ${
-                                rowIdx === 0 ? tone.pill : 'bg-surface-solid/75 text-ink-muted border border-border-glass'
-                              }`}
-                            >
-                              {row.state}
-                            </span>
+                            <div class="text-[12.5px] text-ink-muted leading-snug mt-0.5">{row.detail}</div>
                           </li>
                         ))}
                       </ul>
@@ -386,40 +379,74 @@ const secondaryLinks = contactLinks.filter((l) => !l.primary);
       </div>
     </section>
 
-    <!-- Experience — Full-width container alignment matching Services, Contributions & Projects -->
-    <section id="experience" class="py-14" data-reveal>
-      <div class="page-container">
-        <div class="mb-8">
+    <!-- Experience — Full-bleed diagonal charcoal-slate backdrop dissolving smoothly at top & bottom + editorial timeline -->
+    <section id="experience" class="experience-stage relative overflow-hidden py-16 sm:py-20" data-reveal data-louver-stage>
+      <GlassFlutes tone="silver" variant="experience" />
+
+      <div class="page-container relative z-10">
+        <div class="flute-copy-contrast mb-10">
           <h2 class="text-[clamp(1.7rem,3.2vw,2.25rem)] font-bold tracking-[-0.02em] text-ink">{t.experience.label}</h2>
-          <p class="text-[15.5px] text-ink-muted mt-1.5">{t.experience.subtitle}</p>
+          <p class="text-[15.5px] mt-1.5 max-w-2xl">{t.experience.subtitle}</p>
         </div>
 
-        <ol class="relative border-l border-border-glass ml-2.5 space-y-5">
-          {t.experience.items.map((item) => (
-            <li class="pl-7 sm:pl-8 relative">
-              <span class="absolute -left-[5.5px] top-8 w-2.5 h-2.5 rounded-full bg-primary ring-4 ring-canvas shadow-[0_0_10px_var(--red)]" aria-hidden="true"></span>
-              <div class="glass-card glass-card-interactive p-6 sm:p-7">
-                <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-                  <span class="inline-block font-mono text-[12px] font-semibold px-3 py-1 rounded-[8px] bg-tint text-tint-ink">
-                    {item.year}
-                  </span>
-                  {item.company && <span class="text-[14px] sm:text-[15px] font-medium text-primary">{item.company}</span>}
+        <ol class="experience-timeline relative space-y-6 sm:space-y-7">
+          {t.experience.items.map((item, idx) => (
+            <li class="experience-row relative md:grid md:grid-cols-[12.25rem_1fr] md:gap-8 items-start">
+              <!-- Prominent scannable year readout + breathing timeline node -->
+              <div class="experience-year-col flex items-center gap-3 md:flex-col md:items-end md:text-right md:pt-5 pb-2.5 md:pb-0">
+                <span class="timeline-node md:hidden" aria-hidden="true"></span>
+                <span
+                  class={`experience-year-text font-mono font-bold tabular-nums whitespace-nowrap tracking-[-0.03em] leading-none text-[20px] sm:text-[22px] md:text-[23px] ${
+                    idx < 2 ? 'text-primary' : 'text-ink'
+                  }`}
+                >
+                  {item.year}
+                </span>
+              </div>
+
+              <!-- Vertical rail + breathing glass dot (desktop) + frosted Liquid Glass card -->
+              <div class="relative md:pl-8">
+                <span class="timeline-node hidden md:block absolute -left-[5.5px] top-7" aria-hidden="true"></span>
+                <div
+                  class="glass-card glass-card-interactive glass-sheen-ambient experience-card p-6 sm:p-7"
+                  style={`--sheen-delay: ${(idx * 1.9).toFixed(1)}s;`}
+                >
+                  <div class="space-y-1">
+                    <h3 class="text-[19px] sm:text-[21px] font-semibold tracking-[-0.018em] text-ink leading-snug">
+                      {item.title}
+                    </h3>
+                    {item.company && (
+                      <p class="text-[14px] sm:text-[14.5px] font-medium text-primary/95">{item.company}</p>
+                    )}
+                  </div>
+
+                  <p class="text-[15px] sm:text-[15.5px] text-ink-muted leading-[1.72] max-w-[66ch] mt-3.5">
+                    {item.desc}
+                  </p>
+
+                  <div class="flex flex-wrap items-center justify-between gap-3 mt-5 pt-4 border-t border-border-glass/75">
+                    <div class="flex flex-wrap gap-1.5">
+                      {item.tags.map((tag) => (
+                        <span class="px-2.5 py-1 rounded-[8px] text-[11.5px] font-mono bg-surface-solid/65 text-ink-muted border border-border-glass">
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                    {item.link && (
+                      <a
+                        href={item.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex items-center gap-1.5 text-[13.5px] font-medium text-primary hover:underline shrink-0"
+                      >
+                        <span>{item.linkText || 'Link'}</span>
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10" />
+                        </svg>
+                      </a>
+                    )}
+                  </div>
                 </div>
-                <h3 class="text-[19px] sm:text-[21px] font-semibold tracking-tight text-ink leading-snug mb-2">{item.title}</h3>
-                <p class="text-[15.5px] text-ink-muted leading-[1.72]">{item.desc}</p>
-                <div class="flex flex-wrap gap-2 mt-4">
-                  {item.tags.map((tag) => (
-                    <span class="px-3 py-1 rounded-[8px] text-[12px] font-mono bg-tint/60 text-ink-muted border border-border-glass">
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-                {item.link && (
-                  <a href={item.link} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-[14.5px] font-medium text-primary hover:underline mt-3.5">
-                    <span>{item.linkText || 'Link'}</span>
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10"/></svg>
-                  </a>
-                )}
               </div>
             </li>
           ))}
@@ -525,14 +552,39 @@ const secondaryLinks = contactLinks.filter((l) => !l.primary);
                   {t.skills.desc[group.key]}
                 </p>
 
-                <!-- Tactile Apple Liquid Glass 2x3 skill tile matrix -->
+                <!-- Tactile Apple Liquid Glass 2x3 skill tile matrix (clickable tool links with hover hints) -->
                 <div class="grid grid-cols-2 gap-2.5 mt-auto pt-6">
-                  {group.items.map((item) => (
-                    <div class="skill-glass-tile flex flex-col justify-between gap-2 min-h-[58px]">
-                      <span class={`w-1.5 h-1.5 rounded-full opacity-90 ${accent.dot}`} aria-hidden="true"></span>
-                      <span class="text-[12.5px] font-medium text-ink leading-snug">{item}</span>
-                    </div>
-                  ))}
+                  {group.items.map((item) =>
+                    item.url ? (
+                      <a
+                        href={item.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        title={item.hint}
+                        class="group/tile skill-glass-tile flex flex-col justify-between gap-2 min-h-[58px]"
+                      >
+                        <span class="flex items-center justify-between gap-2">
+                          <span class={`w-1.5 h-1.5 rounded-full opacity-90 ${accent.dot}`} aria-hidden="true"></span>
+                          <svg
+                            class="w-3 h-3 text-ink-muted/55 transition-all group-hover/tile:text-ink group-hover/tile:translate-x-0.5 group-hover/tile:-translate-y-0.5 shrink-0"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            viewBox="0 0 24 24"
+                            aria-hidden="true"
+                          >
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10" />
+                          </svg>
+                        </span>
+                        <span class="text-[12.5px] font-medium text-ink leading-snug">{item.label}</span>
+                      </a>
+                    ) : (
+                      <div title={item.hint} class="skill-glass-tile flex flex-col justify-between gap-2 min-h-[58px]">
+                        <span class={`w-1.5 h-1.5 rounded-full opacity-90 ${accent.dot}`} aria-hidden="true"></span>
+                        <span class="text-[12.5px] font-medium text-ink leading-snug">{item.label}</span>
+                      </div>
+                    )
+                  )}
                 </div>
               </article>
             );
@@ -563,18 +615,16 @@ const secondaryLinks = contactLinks.filter((l) => !l.primary);
       </div>
     </section>
 
-    <!-- Contact — Raycast "Stay in the loop." 2-card closing showcase over symmetric crimson flutes -->
-    <section id="contact" class="contact-stage py-16 sm:py-20" data-reveal data-louver-stage>
-      <GlassFlutes tone="red" variant="contact" />
-
-      <div class="page-container relative z-10">
-        <div class="flute-copy-contrast text-center max-w-xl mx-auto mb-10">
+    <!-- Contact — Clean 2-card closing showcase above the crimson horizon footer -->
+    <section id="contact" class="pt-16 pb-2 sm:pt-20 sm:pb-3" data-reveal>
+      <div class="page-container">
+        <div class="text-center max-w-xl mx-auto mb-10">
           <h2 class="text-[clamp(1.7rem,3.2vw,2.25rem)] font-bold tracking-[-0.02em] text-ink mb-2">{t.contact.label}</h2>
-          <p class="text-[15.5px] leading-relaxed">{t.contact.text}</p>
+          <p class="text-[15.5px] text-ink-muted leading-relaxed">{t.contact.text}</p>
         </div>
 
-        <div class="grid sm:grid-cols-2 gap-4 max-w-3xl mx-auto mb-8">
-          <a href="mailto:i@egleba.ru" class="group glass-card glass-card-elevated glass-card-interactive p-6 flex flex-col justify-between gap-5">
+        <div class="grid sm:grid-cols-2 gap-4 max-w-3xl mx-auto mb-6">
+          <a href="mailto:i@egleba.ru" class="group glass-card glass-card-elevated glass-card-interactive glass-sheen-ambient p-6 flex flex-col justify-between gap-5" style="--sheen-delay: 0.8s;">
             <div>
               <div class="flex items-center justify-between gap-3 mb-3">
                 <span class="inline-flex items-center gap-2.5 text-[16px] font-semibold text-ink">
@@ -591,7 +641,7 @@ const secondaryLinks = contactLinks.filter((l) => !l.primary);
             </span>
           </a>
 
-          <a href="https://t.me/egleba" target="_blank" rel="noopener noreferrer" class="group glass-card glass-card-elevated glass-card-interactive p-6 flex flex-col justify-between gap-5">
+          <a href="https://t.me/egleba" target="_blank" rel="noopener noreferrer" class="group glass-card glass-card-elevated glass-card-interactive glass-sheen-ambient p-6 flex flex-col justify-between gap-5" style="--sheen-delay: 4.2s;">
             <div>
               <div class="flex items-center justify-between gap-3 mb-3">
                 <span class="inline-flex items-center gap-2.5 text-[16px] font-semibold text-ink">
@@ -609,34 +659,103 @@ const secondaryLinks = contactLinks.filter((l) => !l.primary);
           </a>
         </div>
 
-        <div class="flute-copy-contrast flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[13px]">
-          {secondaryLinks.map((link) => (
-            <a href={link.href} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-ink transition-colors">
-              <span set:html={link.svg} />
-              <span>{link.label}</span>
-            </a>
-          ))}
-          <button type="button" data-share data-copied={t.contact.copied} class="inline-flex items-center gap-1.5 hover:text-ink transition-colors">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
-            <span data-share-label>{t.contact.share}</span>
-          </button>
-        </div>
-        <p class="flute-copy-contrast text-center text-[12px] font-mono opacity-85 mt-4">{t.contact.closedNotice}</p>
+        <p class="text-center text-[12px] font-mono text-ink-muted">{t.contact.closedNotice}</p>
       </div>
     </section>
   </main>
 
-  <footer class="py-7 border-t border-border-glass text-center text-[12.5px] font-mono text-ink-muted no-print">
-    <p class="page-container flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1">
-      <span>© 2026 Evgeniy Gleba</span>
-      <span aria-hidden="true">·</span>
-      <span>{t.footer}</span>
-      <span aria-hidden="true">·</span>
-      <a href="https://github.com/e-gleba/e-gleba.github.io" target="_blank" rel="noopener noreferrer" class="text-primary hover:underline font-semibold">
-        Source
-      </a>
-    </p>
-  </footer>
+  <!-- Raycast-inspired Crimson Horizon + Frosted Liquid Glass Multi-Column Footer -->
+  <div class="footer-shell relative overflow-hidden no-print" data-louver-stage>
+    <GlassFlutes tone="red" variant="footer" />
+
+    <!-- Clean unobstructed crimson diagonal glass blades emerging above the frosted footer hairline -->
+    <div class="footer-horizon" aria-hidden="true"></div>
+
+    <footer class="site-footer relative z-10">
+      <div class="page-container pt-12 pb-10 sm:pt-14 sm:pb-12">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-8 sm:gap-10 pb-10 border-b border-border-glass">
+          <!-- Column 1: Sections -->
+          <div>
+            <h3 class="text-[13.5px] font-semibold text-ink mb-3.5">{t.footer.columns.sections}</h3>
+            <ul class="space-y-2.5 text-[13.5px] text-ink-muted">
+              <li><a href="#services" class="hover:text-ink transition-colors">{t.nav.services}</a></li>
+              <li><a href="#contributions" class="hover:text-ink transition-colors">{t.nav.contributions}</a></li>
+              <li><a href="#experience" class="hover:text-ink transition-colors">{t.nav.experience}</a></li>
+              <li><a href="#projects" class="hover:text-ink transition-colors">{t.nav.projects}</a></li>
+              <li><a href="#skills" class="hover:text-ink transition-colors">{t.nav.skills}</a></li>
+              <li><a href="#contact" class="hover:text-ink transition-colors">{t.nav.contact}</a></li>
+            </ul>
+          </div>
+
+          <!-- Column 2: Direct & Social -->
+          <div>
+            <h3 class="text-[13.5px] font-semibold text-ink mb-3.5">{t.footer.columns.connect}</h3>
+            <ul class="space-y-2.5 text-[13.5px] text-ink-muted">
+              {contactLinks.map((link) => (
+                <li>
+                  <a
+                    href={link.href}
+                    target={link.href.startsWith('http') ? '_blank' : undefined}
+                    rel={link.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                    class="inline-flex items-center gap-2 hover:text-ink transition-colors"
+                  >
+                    <span class="opacity-75" set:html={link.svg} />
+                    <span>{link.label}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <!-- Column 3: Open Source & Docs -->
+          <div>
+            <h3 class="text-[13.5px] font-semibold text-ink mb-3.5">{t.footer.columns.openSource}</h3>
+            <ul class="space-y-2.5 text-[13.5px] text-ink-muted font-mono">
+              <li><a href="https://github.com/e-gleba/cmake_template" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition-colors">cmake_template</a></li>
+              <li><a href="https://github.com/e-gleba/airstrike3d-tools" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition-colors">airstrike3d-tools</a></li>
+              <li><a href="https://github.com/e-gleba/how-to" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition-colors">how-to</a></li>
+              <li><a href="https://github.com/e-gleba/ai" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition-colors">ai</a></li>
+              <li><a href="https://github.com/e-gleba/dev-glossary" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition-colors">dev-glossary</a></li>
+            </ul>
+          </div>
+
+          <!-- Column 4: Site & Actions -->
+          <div>
+            <h3 class="text-[13.5px] font-semibold text-ink mb-3.5">{t.footer.columns.site}</h3>
+            <ul class="space-y-2.5 text-[13.5px] text-ink-muted">
+              <li>
+                <a href="https://github.com/e-gleba/e-gleba.github.io" target="_blank" rel="noopener noreferrer" class="text-primary hover:underline font-medium">
+                  {t.footer.source}
+                </a>
+              </li>
+              <li>
+                <button type="button" data-print class="hover:text-ink transition-colors">
+                  {t.hero.printCta}
+                </button>
+              </li>
+              <li>
+                <button type="button" data-share data-copied={t.contact.copied} class="hover:text-ink transition-colors">
+                  <span data-share-label>{t.contact.share}</span>
+                </button>
+              </li>
+              <li class="pt-1 flex items-center gap-2 font-mono text-[12px]">
+                <a href="/" data-set-lang="en" class={`hover:text-ink transition-colors ${lang === 'en' ? 'text-ink font-semibold' : ''}`}>EN</a>
+                <span aria-hidden="true" class="opacity-40">/</span>
+                <a href="/ru/" data-set-lang="ru" class={`hover:text-ink transition-colors ${lang === 'ru' ? 'text-ink font-semibold' : ''}`}>RU</a>
+                <span aria-hidden="true" class="opacity-40">/</span>
+                <a href="/zh/" data-set-lang="zh" class={`hover:text-ink transition-colors ${lang === 'zh' ? 'text-ink font-semibold' : ''}`}>中文</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="pt-6 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-[12.5px] font-mono text-ink-muted">
+          <span>© 2026 Evgeniy Gleba</span>
+          <span>{t.footer.builtWith}</span>
+        </div>
+      </div>
+    </footer>
+  </div>
 
   <!-- Back to top — bottom-right, dynamically inset outside container on wide viewports -->
   <button
