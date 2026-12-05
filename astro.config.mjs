@@ -13,7 +13,8 @@ export default defineConfig({
       name: 'Inter',
       cssVariable: '--font-inter',
       weights: ['100 900'],
-      subsets: ['latin', 'latin-ext', 'cyrillic', 'cyrillic-ext'],
+      styles: ['normal'],
+      subsets: ['latin', 'cyrillic'],
       options: {
         experimental: {
           variableAxis: { opsz: [['14', '32']] },
@@ -25,7 +26,8 @@ export default defineConfig({
       name: 'JetBrains Mono',
       cssVariable: '--font-jetbrains-mono',
       weights: ['100 800'],
-      subsets: ['latin', 'latin-ext', 'cyrillic', 'cyrillic-ext'],
+      styles: ['normal'],
+      subsets: ['latin', 'cyrillic'],
       fallbacks: ['monospace'],
     },
   ],
